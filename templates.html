@@ -10,242 +10,13 @@
   <meta property="og:title" content="discord server templates" />
   <meta property="og:description" content="40 ready-to-deploy discord templates for streamers, gaming communities, and kick-vertical channels." />
   <meta property="og:url" content="https://zachisfine.xyz/templates.html" />
-  <meta property="og:image" content="https://zachisfine.xyz/og-image.png" />
+  <meta property="og:image" content="https://zachisfine.xyz/og-image.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="/styles.css" />
-  <style>
-    .carousel {
-      margin-top: 18px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 20px;
-    }
-    .carousel__stage {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-    .carousel__img {
-      display: block;
-      max-width: 100%;
-      max-height: 75vh;
-      width: auto;
-      height: auto;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      background: #0a0c10;
-      flex: 0 1 auto;
-      cursor: zoom-in;
-      transition: border-color .15s;
-    }
-    .carousel__img:hover { border-color: var(--accent); }
-    .carousel__btn {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: var(--heading);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.4rem;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: border-color .15s, color .15s, background .15s;
-      flex-shrink: 0;
-    }
-    .carousel__btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: #1a1f27;
-    }
-    .carousel__meta {
-      margin-top: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--heading);
-      flex-wrap: wrap;
-    }
-    .carousel__meta .num {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    .carousel__meta .name {
-      font-size: 1.05rem;
-      color: var(--heading);
-      flex: 1 1 auto;
-      text-align: center;
-    }
-    .carousel__jump {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-    .carousel__jump select {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--heading);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      padding: 4px 8px;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    .carousel__jump select:hover { border-color: var(--accent); }
-    .carousel__hint {
-      margin-top: 10px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: center;
-    }
-    .carousel__hint kbd {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 1px 6px;
-      font-family: inherit;
-      font-size: 0.9em;
-      color: var(--tag-fg);
-    }
-    @media (max-width: 640px) {
-      .carousel { padding: 12px; }
-      .carousel__stage { gap: 6px; }
-      .carousel__btn { width: 40px; height: 40px; font-size: 1.1rem; }
-      .carousel__meta .name { text-align: left; flex-basis: 100%; order: -1; }
-    }
-
-    /* lightbox */
-    .lb {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(5, 7, 10, 0.94);
-      display: none;
-      flex-direction: column;
-    }
-    .lb[data-open="true"] { display: flex; }
-    .lb__bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 20px;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      background: var(--panel);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      color: var(--text);
-      flex-wrap: wrap;
-    }
-    .lb__title { color: var(--heading); }
-    .lb__title .num { color: var(--muted); margin-right: 8px; }
-    .lb__ctrls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .lb__ctrl {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--heading);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      padding: 6px 10px;
-      border-radius: 4px;
-      cursor: pointer;
-      min-width: 34px;
-    }
-    .lb__ctrl:hover { border-color: var(--accent); color: var(--accent); }
-    .lb__zoom { color: var(--muted); min-width: 56px; text-align: center; }
-    .lb__stage {
-      flex: 1 1 auto;
-      overflow: hidden;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #05070a;
-      cursor: grab;
-      touch-action: none;
-    }
-    .lb__stage.grabbing { cursor: grabbing; }
-    .lb__img {
-      max-width: 100%;
-      max-height: 100%;
-      user-select: none;
-      -webkit-user-drag: none;
-      transform-origin: 0 0;
-      transition: transform .05s linear;
-      will-change: transform;
-    }
-    .lb__nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: var(--heading);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.4rem;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0.85;
-    }
-    .lb__nav:hover { border-color: var(--accent); color: var(--accent); opacity: 1; }
-    .lb__nav--prev { left: 16px; }
-    .lb__nav--next { right: 16px; }
-    .lb__hint {
-      padding: 8px 20px;
-      text-align: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      background: var(--panel);
-    }
-    .lb__hint kbd {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 1px 6px;
-      font-family: inherit;
-      color: var(--tag-fg);
-    }
-
-    .pitch-cta {
-      margin-top: 32px;
-      padding: 22px 24px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--panel);
-    }
-    .pitch-cta h3 {
-      margin: 0 0 8px 0;
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--heading);
-    }
-    .pitch-cta p { margin: 6px 0; color: var(--text); }
-    .pitch-cta a { color: var(--accent); }
-  </style>
 </head>
 <body>
   <div class="parallax" aria-hidden="true">
@@ -283,7 +54,7 @@
       <div class="carousel" role="region" aria-label="template preview">
         <div class="carousel__stage">
           <button class="carousel__btn" id="prev" aria-label="previous template">&larr;</button>
-          <img class="carousel__img" id="img" src="/img/templates/01-live-streamer-cool.png" alt="template 01 preview" />
+          <img loading="eager" class="carousel__img" id="img" src="/img/templates/01-live-streamer-cool.webp" alt="template 01 preview" />
           <button class="carousel__btn" id="next" aria-label="next template">&rarr;</button>
         </div>
         <div class="carousel__meta">
@@ -300,7 +71,7 @@
 
     <section class="block">
       <h2 class="label"><span class="mark"></span>how deployment works</h2>
-      <ol class="feature-list" style="list-style: decimal inside; padding-left: 0;">
+      <ol class="feature-list feature-list--numbered">
         <li>you tell me which template fits (or i suggest one from your community&rsquo;s vibe)</li>
         <li>i customize role names, colors, channel topics, and permissions for your specifics</li>
         <li>i deploy it to your server &mdash; either into a fresh discord, or layered onto an existing server with your approval on each change</li>
@@ -331,7 +102,7 @@
     </div>
     <div class="lb__stage" id="lb-stage">
       <button class="lb__nav lb__nav--prev" id="lb-prev" aria-label="previous">&larr;</button>
-      <img class="lb__img" id="lb-img" alt="" draggable="false" />
+      <img loading="lazy" class="lb__img" id="lb-img" alt="" draggable="false" />
       <button class="lb__nav lb__nav--next" id="lb-next" aria-label="next">&rarr;</button>
     </div>
     <p class="lb__hint">scroll to zoom &middot; drag to pan &middot; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> navigate &middot; <kbd>esc</kbd> close</p>
@@ -401,7 +172,7 @@
       if (preloadCache.has(idx)) return;
       const t = templates[idx];
       const im = new Image();
-      im.src = `/img/templates/${t.n}-${t.slug}.png`;
+      im.src = `/img/templates/${t.n}-${t.slug}.webp`;
       preloadCache.set(idx, im);
     }
 
@@ -409,7 +180,7 @@
     function show(i) {
       current = (i + templates.length) % templates.length;
       const t = templates[current];
-      img.src = `/img/templates/${t.n}-${t.slug}.png`;
+      img.src = `/img/templates/${t.n}-${t.slug}.webp`;
       img.alt = `template ${t.n} preview`;
       counter.textContent = `#${t.n} · ${current + 1} / ${templates.length}`;
       nameEl.textContent = t.name;
@@ -449,7 +220,7 @@
       const idx = (i + templates.length) % templates.length;
       current = idx;
       const t = templates[idx];
-      lbImg.src = `/img/templates/${t.n}-${t.slug}.png`;
+      lbImg.src = `/img/templates/${t.n}-${t.slug}.webp`;
       lbImg.alt = `template ${t.n} preview`;
       lbTitle.innerHTML = `<span class="num">#${t.n}</span>${t.name}`;
       resetZoom();
