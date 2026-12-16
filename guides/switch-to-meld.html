@@ -19,6 +19,10 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <button type="button" class="theme-toggle" aria-label="toggle light/dark theme">
+    <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+    <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-5-3h10v1.5H7V4zm0 16h10v1.5H7V20zM2 11h1.5v2H2v-2zm18.5 0H22v2h-1.5v-2zM4.22 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zm12.72 12.72 1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM4.22 18.36l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM16.94 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06z"/></svg>
+  </button>
   <div class="parallax" aria-hidden="true">
     <div class="parallax__grid"></div>
     <div class="parallax__glow parallax__glow--a"></div>
@@ -55,7 +59,7 @@
       </ul>
     </nav>
 
-    <section class="block" id="why">
+    <section class="block reveal" id="why">
       <h2 class="label"><span class="mark"></span>why switch</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -64,7 +68,7 @@
       <p class="prose">obs is a swiss army knife maintained by volunteers. that&rsquo;s a strength and a weakness &mdash; every feature is possible, but the defaults are decades old and the render pipeline still fights modern GPUs on windows. meld was built by former twitch engineers with the assumption that you&rsquo;re already streaming, already have a webcam, already want a nice looking overlay, and don&rsquo;t want to install nine plugins to get there. the tradeoff: some obs power features (advanced scripting, the deepest plugin oddities, certain browser-source hacks) don&rsquo;t exist yet. for the 90% of streamers who never touched those, meld feels lighter and more polished.</p>
     </section>
 
-    <section class="block" id="preflight">
+    <section class="block reveal" id="preflight">
       <h2 class="label"><span class="mark"></span>pre-flight</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr &mdash; back these up before you touch anything</span>
@@ -82,7 +86,7 @@
       </div>
     </section>
 
-    <section class="block" id="install">
+    <section class="block reveal" id="install">
       <h2 class="label"><span class="mark"></span>install &amp; first run</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -97,7 +101,7 @@
       <p class="prose">the first-run wizard is fine, but skip its suggested overlays &mdash; they&rsquo;re fine for testing and awful for a real channel identity. the moment meld opens, the first thing worth changing is <em>settings &rarr; general &rarr; hardware acceleration</em>. confirm your gpu is the one meld is using; on laptops with hybrid graphics, windows will sometimes hand meld the integrated gpu and you&rsquo;ll wonder why encoding looks soft.</p>
     </section>
 
-    <section class="block" id="scenes">
+    <section class="block reveal" id="scenes">
       <h2 class="label"><span class="mark"></span>migrating scenes</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -112,7 +116,7 @@
       <p class="prose">meld ships with a chromium runtime like obs. streamlabs, streamelements, and most third-party widgets work by pasting the browser-source URL. transparency works out of the box for URLs that use CSS <code>rgba(0,0,0,0)</code> backgrounds; a handful of older streamelements themes assume obs&rsquo; specific compositor and render with a black background &mdash; the fix is to add <code>?transparent=1</code> or edit the widget&rsquo;s theme CSS.</p>
     </section>
 
-    <section class="block" id="terminology">
+    <section class="block reveal" id="terminology">
       <h2 class="label"><span class="mark"></span>obs &harr; meld terminology map</h2>
       <table class="cmp-table">
         <thead>
@@ -133,7 +137,7 @@
       </table>
     </section>
 
-    <section class="block" id="audio">
+    <section class="block reveal" id="audio">
       <h2 class="label"><span class="mark"></span>audio routing</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr &mdash; buses, not per-source knobs</span>
@@ -151,7 +155,7 @@
       </div>
     </section>
 
-    <section class="block" id="video">
+    <section class="block reveal" id="video">
       <h2 class="label"><span class="mark"></span>video &amp; encoder settings</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr &mdash; 1080p60 recipe</span>
@@ -180,7 +184,7 @@
       </div>
     </section>
 
-    <section class="block" id="srt-kick">
+    <section class="block reveal" id="srt-kick">
       <h2 class="label"><span class="mark"></span>srt to kick</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -205,7 +209,7 @@
       <p class="prose">do <em>not</em> test srt for the first time on a live public stream. kick lets you set channel visibility to unlisted / test mode; use it. start the srt stream, watch your channel on a second device on a different network, verify audio sync + latency + no dropouts for at least ten minutes. only then flip public.</p>
     </section>
 
-    <section class="block" id="gotchas">
+    <section class="block reveal" id="gotchas">
       <h2 class="label"><span class="mark"></span>meld-specific gotchas</h2>
       <ul class="feature-list">
         <li>no scripting language today &mdash; obs lua/python scripts don&rsquo;t port. most workflows can be rebuilt with hotkeys + the automation panel; complex ones need to wait or run externally</li>
@@ -219,7 +223,7 @@
       </ul>
     </section>
 
-    <section class="block" id="checklist">
+    <section class="block reveal" id="checklist">
       <h2 class="label"><span class="mark"></span>post-switch checklist</h2>
       <p class="prose">run through this the day before your first public meld stream. it takes twenty minutes and catches nearly every mistake i&rsquo;ve seen streamers make on the switch.</p>
       <ul class="feature-list">
@@ -241,5 +245,6 @@
     </footer>
   </main>
   <script src="/parallax.js" defer></script>
+  <script src="/site.js" defer></script>
 </body>
 </html>

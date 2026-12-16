@@ -19,6 +19,10 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <button type="button" class="theme-toggle" aria-label="toggle light/dark theme">
+    <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+    <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-5-3h10v1.5H7V4zm0 16h10v1.5H7V20zM2 11h1.5v2H2v-2zm18.5 0H22v2h-1.5v-2zM4.22 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zm12.72 12.72 1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM4.22 18.36l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM16.94 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06z"/></svg>
+  </button>
   <div class="parallax" aria-hidden="true">
     <div class="parallax__grid"></div>
     <div class="parallax__glow parallax__glow--a"></div>
@@ -37,7 +41,7 @@
       </div>
     </header>
 
-    <section class="block">
+    <section class="block reveal">
       <h2 class="label"><span class="mark"></span>screenshots</h2>
       <div class="gallery gallery--single">
         <figure>
@@ -47,7 +51,7 @@
       </div>
     </section>
 
-    <section class="block">
+    <section class="block reveal">
       <h2 class="label"><span class="mark"></span>features</h2>
       <ul class="feature-list">
         <li>pulls every role icon from a guild in one shot</li>
@@ -58,17 +62,17 @@
       </ul>
     </section>
 
-    <section class="block">
+    <section class="block reveal">
       <h2 class="label"><span class="mark"></span>intended for</h2>
       <p class="prose">server owners backing up custom assets, or admins migrating between guilds who want to reuse their role icon set without re-uploading each one by hand.</p>
     </section>
 
-    <section class="block">
+    <section class="block reveal">
       <h2 class="label"><span class="mark"></span>the problem it solves</h2>
       <p class="prose">discord only exposes role icons one at a time through the ui, and there&rsquo;s no built-in bulk export &mdash; backing up a guild&rsquo;s custom icons means clicking through every role individually. role-icon-ripper calls the discord api directly (no discord.js dependency, no overhead) and pulls every role icon in a single run, handling both animated gif and static png icons, normalizing filenames so they don&rsquo;t collide, and dropping everything into one output directory.</p>
     </section>
 
-    <section class="block">
+    <section class="block reveal">
       <h2 class="label"><span class="mark"></span>related</h2>
       <div class="related">
         <a href="/projects/server-migrator.html">
@@ -87,5 +91,6 @@
     </footer>
   </main>
   <script src="/parallax.js" defer></script>
+  <script src="/site.js" defer></script>
 </body>
 </html>

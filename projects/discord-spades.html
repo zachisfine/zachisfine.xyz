@@ -19,6 +19,10 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <button type="button" class="theme-toggle" aria-label="toggle light/dark theme">
+    <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+    <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-5-3h10v1.5H7V4zm0 16h10v1.5H7V20zM2 11h1.5v2H2v-2zm18.5 0H22v2h-1.5v-2zM4.22 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zm12.72 12.72 1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM4.22 18.36l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM16.94 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06z"/></svg>
+  </button>
   <div class="parallax" aria-hidden="true">
     <div class="parallax__grid"></div>
     <div class="parallax__glow parallax__glow--a"></div>
@@ -36,7 +40,7 @@
       </div>
     </header>
 
-    <section class="block">
+    <section class="block reveal">
       <h2 class="label"><span class="mark"></span>screenshots</h2>
       <div class="gallery gallery--single">
         <figure>
@@ -46,7 +50,7 @@
       </div>
     </section>
 
-    <section class="block">
+    <section class="block reveal">
       <h2 class="label"><span class="mark"></span>features</h2>
       <ul class="feature-list">
         <li>4-player team and free-for-all modes</li>
@@ -59,17 +63,17 @@
       </ul>
     </section>
 
-    <section class="block">
+    <section class="block reveal">
       <h2 class="label"><span class="mark"></span>intended for</h2>
       <p class="prose">discord communities that want a proper card-game night without leaving their voice chat &mdash; friend groups, small tournaments, or servers with a games channel that isn't just chess and connect-four.</p>
     </section>
 
-    <section class="block">
+    <section class="block reveal">
       <h2 class="label"><span class="mark"></span>the problem it solves</h2>
       <p class="prose">discord bots that run games usually lose state on restart &mdash; a deploy or crash mid-game leaves players stuck with a half-dealt hand. discord-spades persists full game state (hands, bids, trick progress) so a restart resumes the exact game. button ids are stable across restarts, so the select-menu ui keeps working after a reboot, and the 5-minute inactivity timeout auto-folds players who&rsquo;ve gone quiet so the game can&rsquo;t stall.</p>
     </section>
 
-    <section class="block">
+    <section class="block reveal">
       <h2 class="label"><span class="mark"></span>related</h2>
       <div class="related">
         <a href="/projects/aurosonic.html">
@@ -88,5 +92,6 @@
     </footer>
   </main>
   <script src="/parallax.js" defer></script>
+  <script src="/site.js" defer></script>
 </body>
 </html>

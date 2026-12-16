@@ -19,6 +19,10 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <button type="button" class="theme-toggle" aria-label="toggle light/dark theme">
+    <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+    <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-5-3h10v1.5H7V4zm0 16h10v1.5H7V20zM2 11h1.5v2H2v-2zm18.5 0H22v2h-1.5v-2zM4.22 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zm12.72 12.72 1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM4.22 18.36l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM16.94 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06z"/></svg>
+  </button>
   <div class="parallax" aria-hidden="true">
     <div class="parallax__grid"></div>
     <div class="parallax__glow parallax__glow--a"></div>
@@ -38,7 +42,7 @@
       </div>
     </header>
 
-    <section class="block">
+    <section class="block reveal">
       <h2 class="label"><span class="mark"></span>screenshots</h2>
       <div class="gallery gallery--single">
         <figure>
@@ -48,7 +52,7 @@
       </div>
     </section>
 
-    <section class="block">
+    <section class="block reveal">
       <h2 class="label"><span class="mark"></span>features</h2>
       <ul class="feature-list">
         <li>parallel worker pool with configurable concurrency</li>
@@ -60,17 +64,17 @@
       </ul>
     </section>
 
-    <section class="block">
+    <section class="block reveal">
       <h2 class="label"><span class="mark"></span>intended for</h2>
       <p class="prose">authorized pentesters and ctf competitors verifying ssh hardening, and security researchers benchmarking password policy against realistic parallel attack patterns. not for use against systems you don't have written permission to test.</p>
     </section>
 
-    <section class="block">
+    <section class="block reveal">
       <h2 class="label"><span class="mark"></span>the problem it solves</h2>
       <p class="prose">sequential ssh brute-forcing is slow &mdash; each attempt waits for the previous one to time out. beleth runs a configurable worker pool against a target, so credential attempts happen in parallel across connections. the dual implementations let you compare paramiko&rsquo;s python path against libssh2&rsquo;s c path for benchmarking: same wordlist, same rate reporting, different runtime characteristics. banner grabbing identifies the openssh version before attacking, which matters for version-specific hardening checks.</p>
     </section>
 
-    <section class="block">
+    <section class="block reveal">
       <h2 class="label"><span class="mark"></span>related</h2>
       <div class="related">
         <a href="/guides/network-privacy.html">
@@ -89,5 +93,6 @@
     </footer>
   </main>
   <script src="/parallax.js" defer></script>
+  <script src="/site.js" defer></script>
 </body>
 </html>

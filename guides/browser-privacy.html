@@ -19,6 +19,10 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <button type="button" class="theme-toggle" aria-label="toggle light/dark theme">
+    <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+    <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-5-3h10v1.5H7V4zm0 16h10v1.5H7V20zM2 11h1.5v2H2v-2zm18.5 0H22v2h-1.5v-2zM4.22 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zm12.72 12.72 1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM4.22 18.36l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM16.94 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06z"/></svg>
+  </button>
   <div class="parallax" aria-hidden="true">
     <div class="parallax__grid"></div>
     <div class="parallax__glow parallax__glow--a"></div>
@@ -52,7 +56,7 @@
       </ul>
     </nav>
 
-    <section class="block" id="choice">
+    <section class="block reveal" id="choice">
       <h2 class="label"><span class="mark"></span>choosing a browser</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -66,7 +70,7 @@
       <p class="prose">brave is the pragmatic recommendation because it uses chromium (so the extensions in this guide work identically to chrome) but changes the defaults &mdash; ad and tracker blocking are on out of the box, fingerprint randomization is built in, and there&rsquo;s no google account integration nudging you at every turn. the tradeoff is brave&rsquo;s own experiments (bat rewards, sponsored top-sites, brave search) &mdash; all optional, all off-able in settings.</p>
     </section>
 
-    <section class="block" id="extensions">
+    <section class="block reveal" id="extensions">
       <h2 class="label"><span class="mark"></span>must-have extensions</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr &mdash; install these three</span>
@@ -79,7 +83,7 @@
       <p class="prose">for each of the three, after install, open the extension&rsquo;s options page and set the same three flags: <em>allow in incognito</em> on, <em>allow access to file urls</em> on, <em>collect errors</em> off. these live at <code>chrome://extensions/?id=&lt;extension-id&gt;</code>. brave uses the same urls.</p>
     </section>
 
-    <section class="block" id="ublock">
+    <section class="block reveal" id="ublock">
       <h2 class="label"><span class="mark"></span>uBlock Origin Lite</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -94,7 +98,7 @@
       <p class="prose">uBlock Origin Lite is the manifest v3 successor to the original uBlock Origin. it blocks ads, trackers, and coin miners using regularly-updated filter lists. the hardened import above is more aggressive than the defaults &mdash; expect a small number of sites to break; disable per-site as needed. it&rsquo;s the single biggest privacy improvement you can make in a browser, and it&rsquo;s free.</p>
     </section>
 
-    <section class="block" id="badger">
+    <section class="block reveal" id="badger">
       <h2 class="label"><span class="mark"></span>Privacy Badger</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -109,7 +113,7 @@
       <p class="prose">privacy badger from the eff is a heuristic tracker blocker &mdash; instead of using a fixed filter list, it watches which third-party domains follow you across sites and starts blocking them automatically. it overlaps with ublock&rsquo;s tracker blocking but catches trackers that aren&rsquo;t on any list yet. minimal maintenance; runs in the background.</p>
     </section>
 
-    <section class="block" id="canvas">
+    <section class="block reveal" id="canvas">
       <h2 class="label"><span class="mark"></span>Canvas Blocker</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -128,7 +132,7 @@
       </div>
     </section>
 
-    <section class="block" id="brave">
+    <section class="block reveal" id="brave">
       <h2 class="label"><span class="mark"></span>brave built-ins to enable</h2>
       <p class="prose">if you use brave, you get most of the above for free. the settings worth flipping on that aren&rsquo;t on by default:</p>
       <ul class="feature-list">
@@ -142,7 +146,7 @@
       </ul>
     </section>
 
-    <section class="block" id="tips">
+    <section class="block reveal" id="tips">
       <h2 class="label"><span class="mark"></span>general tips</h2>
       <ul class="feature-list">
         <li>use different browser profiles for different threat models &mdash; work, personal, banking, throwaway</li>
@@ -160,5 +164,6 @@
     </footer>
   </main>
   <script src="/parallax.js" defer></script>
+  <script src="/site.js" defer></script>
 </body>
 </html>

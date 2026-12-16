@@ -19,6 +19,10 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <button type="button" class="theme-toggle" aria-label="toggle light/dark theme">
+    <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+    <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-5-3h10v1.5H7V4zm0 16h10v1.5H7V20zM2 11h1.5v2H2v-2zm18.5 0H22v2h-1.5v-2zM4.22 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zm12.72 12.72 1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM4.22 18.36l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM16.94 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06z"/></svg>
+  </button>
   <div class="parallax" aria-hidden="true">
     <div class="parallax__grid"></div>
     <div class="parallax__glow parallax__glow--a"></div>
@@ -52,7 +56,7 @@
       </ul>
     </nav>
 
-    <section class="block" id="vpn-basics">
+    <section class="block reveal" id="vpn-basics">
       <h2 class="label"><span class="mark"></span>vpn: what it does and doesn&rsquo;t do</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -62,7 +66,7 @@
       <p class="prose">the trust model shifts, not disappears. you&rsquo;re moving your trust from your isp to the vpn provider &mdash; so the provider&rsquo;s logging policy, jurisdiction, and history matter more than raw speed.</p>
     </section>
 
-    <section class="block" id="vpn-paid">
+    <section class="block reveal" id="vpn-paid">
       <h2 class="label"><span class="mark"></span>recommended paid vpns</h2>
       <table class="cmp-table">
         <thead>
@@ -86,7 +90,7 @@
       <p class="prose">any of these three is fine. mullvad is the cleanest pick for pure privacy (no email, no account, flat pricing means no marketing incentives). pia is the pick if you want granular controls. nord is the pick if performance and geo-unblocking matter most.</p>
     </section>
 
-    <section class="block" id="vpn-free">
+    <section class="block reveal" id="vpn-free">
       <h2 class="label"><span class="mark"></span>free vpns worth using</h2>
       <div class="callout--warn">
         <span class="callout__label">gotcha</span>
@@ -99,7 +103,7 @@
       </ul>
     </section>
 
-    <section class="block" id="upnp">
+    <section class="block reveal" id="upnp">
       <h2 class="label"><span class="mark"></span>upnp</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -113,7 +117,7 @@
       </ul>
     </section>
 
-    <section class="block" id="firewall">
+    <section class="block reveal" id="firewall">
       <h2 class="label"><span class="mark"></span>firewall</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -126,7 +130,7 @@
       </div>
     </section>
 
-    <section class="block" id="ztna">
+    <section class="block reveal" id="ztna">
       <h2 class="label"><span class="mark"></span>remote access (ztna &mdash; zero trust network access)</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -140,7 +144,7 @@
       <p class="prose">for most people, tailscale is the answer. install it on your home server, your laptop, and your phone; you get a private ip range that works over cellular, coffee shop wifi, and behind cgnat without opening a single port on your router. it uses your identity provider (google, github, microsoft) for auth by default; you can lock that down with acls.</p>
     </section>
 
-    <section class="block" id="nac">
+    <section class="block reveal" id="nac">
       <h2 class="label"><span class="mark"></span>advanced: network access control (nac)</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr &mdash; overkill for most homes, essential for small offices</span>
@@ -158,5 +162,6 @@
     </footer>
   </main>
   <script src="/parallax.js" defer></script>
+  <script src="/site.js" defer></script>
 </body>
 </html>
