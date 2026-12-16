@@ -63,6 +63,25 @@
       <p class="prose">server owners backing up custom assets, or admins migrating between guilds who want to reuse their role icon set without re-uploading each one by hand.</p>
     </section>
 
+    <section class="block">
+      <h2 class="label"><span class="mark"></span>the problem it solves</h2>
+      <p class="prose">discord only exposes role icons one at a time through the ui, and there&rsquo;s no built-in bulk export &mdash; backing up a guild&rsquo;s custom icons means clicking through every role individually. role-icon-ripper calls the discord api directly (no discord.js dependency, no overhead) and pulls every role icon in a single run, handling both animated gif and static png icons, normalizing filenames so they don&rsquo;t collide, and dropping everything into one output directory.</p>
+    </section>
+
+    <section class="block">
+      <h2 class="label"><span class="mark"></span>related</h2>
+      <div class="related">
+        <a href="/projects/server-migrator.html">
+          <p class="related__title">server-migrator</p>
+          <p class="related__desc">discord-to-discord message migrator with webhook replay</p>
+        </a>
+        <a href="/projects/discord-auditor.html">
+          <p class="related__title">discord-auditor</p>
+          <p class="related__desc">security audits for discord servers</p>
+        </a>
+      </div>
+    </section>
+
     <footer class="foot muted">
       <p>&copy; 2026 zachisfine &middot; <a href="/">home</a></p>
     </footer>

@@ -889,3 +889,45 @@ section.block[id] { scroll-margin-top: 24px; }
 }
 .pitch-cta p { margin: 6px 0; color: var(--text); }
 .pitch-cta a { color: var(--accent); }
+
+/* ---- templates page: template description under carousel ---- */
+.template-desc {
+  margin: 14px 0 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* ---- project pages: related projects ---- */
+.related {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+.related a {
+  display: block;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+.related a:hover { border-color: var(--accent); }
+.related .related__title {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--heading);
+  font-size: 0.95rem;
+  margin: 0 0 4px 0;
+}
+.related .related__desc {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0;
+  line-height: 1.5;
+}

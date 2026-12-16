@@ -65,6 +65,25 @@
       <p class="prose">authorized pentesters and ctf competitors verifying ssh hardening, and security researchers benchmarking password policy against realistic parallel attack patterns. not for use against systems you don't have written permission to test.</p>
     </section>
 
+    <section class="block">
+      <h2 class="label"><span class="mark"></span>the problem it solves</h2>
+      <p class="prose">sequential ssh brute-forcing is slow &mdash; each attempt waits for the previous one to time out. beleth runs a configurable worker pool against a target, so credential attempts happen in parallel across connections. the dual implementations let you compare paramiko&rsquo;s python path against libssh2&rsquo;s c path for benchmarking: same wordlist, same rate reporting, different runtime characteristics. banner grabbing identifies the openssh version before attacking, which matters for version-specific hardening checks.</p>
+    </section>
+
+    <section class="block">
+      <h2 class="label"><span class="mark"></span>related</h2>
+      <div class="related">
+        <a href="/guides/network-privacy.html">
+          <p class="related__title">network privacy guide</p>
+          <p class="related__desc">firewall defaults, upnp exposure, and ztna with tailscale</p>
+        </a>
+        <a href="/guides/keyword-alerting.html">
+          <p class="related__title">keyword alerting guide</p>
+          <p class="related__desc">catch mentions of your identity on the open web</p>
+        </a>
+      </div>
+    </section>
+
     <footer class="foot muted">
       <p>&copy; 2026 zachisfine &middot; <a href="/">home</a></p>
     </footer>

@@ -63,6 +63,25 @@
       <p class="prose">server owners and admins who inherited a server with dozens of bots, or ran one long enough that they can't remember who added the giveaway bot with administrator permissions. periodic security review without hand-scanning role tables.</p>
     </section>
 
+    <section class="block">
+      <h2 class="label"><span class="mark"></span>the problem it solves</h2>
+      <p class="prose">discord&rsquo;s permission model is powerful but opaque: a bot with administrator can read every channel, manage roles, and ban members &mdash; yet nothing in the ui tells you who added it or why. discord-auditor maps every bot&rsquo;s effective permissions across the role hierarchy, scores each bot&rsquo;s risk based on what it can actually do, and flags the dangerous cases (administrator-level bots added by non-owner members). the express 5 backend talks to the discord api and the vue 3 spa renders the audit; everything stays local, so your server data never leaves your machine.</p>
+    </section>
+
+    <section class="block">
+      <h2 class="label"><span class="mark"></span>related</h2>
+      <div class="related">
+        <a href="/projects/server-migrator.html">
+          <p class="related__title">server-migrator</p>
+          <p class="related__desc">discord-to-discord message migrator with webhook replay</p>
+        </a>
+        <a href="/projects/role-icon-ripper.html">
+          <p class="related__title">role-icon-ripper</p>
+          <p class="related__desc">bulk-download custom role icons from a guild</p>
+        </a>
+      </div>
+    </section>
+
     <footer class="foot muted">
       <p>&copy; 2026 zachisfine &middot; <a href="/">home</a></p>
     </footer>

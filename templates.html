@@ -65,6 +65,7 @@
             <select id="jump" aria-label="jump to template"></select>
           </span>
         </div>
+        <p class="template-desc" id="desc"></p>
         <p class="carousel__hint">use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to navigate</p>
       </div>
     </section>
@@ -110,51 +111,52 @@
 
   <script>
     const templates = [
-      { n: '01', slug: 'live-streamer-cool',   name: 'Live Streamer — Cool/Tech' },
-      { n: '02', slug: 'kick-variety',         name: 'Kick Variety Streamer' },
-      { n: '03', slug: 'twitch-variety',       name: 'Twitch Variety Streamer' },
-      { n: '04', slug: 'vtuber-kawaii',        name: 'VTuber ✿ Kawaii' },
-      { n: '05', slug: 'vtuber-edgy',          name: '⛧ VTuber :: NULL' },
-      { n: '06', slug: 'cozy-chatting',        name: '☕ cozy corner' },
-      { n: '07', slug: 'retro-gamer',          name: '▶ PRESS START ◀' },
-      { n: '08', slug: 'horror',               name: '🩸 the crypt' },
-      { n: '09', slug: 'fps-tactical',         name: '⌖ TACTICAL // OPS' },
-      { n: '10', slug: 'mmo-fantasy',          name: '⚔ The Guildhall' },
-      { n: '11', slug: 'speedrunner',          name: '⏱ any% hub' },
-      { n: '12', slug: 'racing-sim',           name: '🏁 Pit Lane' },
-      { n: '13', slug: 'minecraft',            name: '⛏ Overworld' },
-      { n: '14', slug: 'roblox',               name: '🧩 ROBLOX HUB' },
-      { n: '15', slug: 'valorant-cs',          name: '▲ RANKED HUB' },
-      { n: '16', slug: 'moba',                 name: '⚔ THE RIFT' },
-      { n: '17', slug: 'fortnite',             name: '🪂 DROP ZONE' },
-      { n: '18', slug: 'irl-travel',           name: '🌍 the road' },
-      { n: '19', slug: 'music-dj',             name: '♪ THE BOOTH' },
-      { n: '20', slug: 'art-streamer',         name: '🎨 the studio' },
-      { n: '21', slug: 'coding-dev',           name: '> devstream' },
-      { n: '22', slug: 'cooking',              name: '🍳 the kitchen' },
-      { n: '23', slug: 'fitness',              name: '💪 THE GYM' },
-      { n: '24', slug: 'asmr',                 name: '☁ soft room' },
-      { n: '25', slug: 'fashion-beauty',       name: '✨ THE RUNWAY' },
-      { n: '26', slug: 'chess-strategy',       name: '♞ the board' },
-      { n: '27', slug: 'podcast',              name: '🎙 THE SHOW' },
-      { n: '28', slug: 'indie-games',          name: '✦ INDIE HUB' },
-      { n: '29', slug: 'streamer-team',        name: '⬢ THE HOUSE' },
-      { n: '30', slug: 'charity-marathon',     name: '♥ MARATHON HQ' },
-      { n: '31', slug: 'kick-slots',           name: '🎰 THE FLOOR · Kick Slots' },
-      { n: '32', slug: 'kick-just-chatting',   name: '💬 JUST CHATTING · Kick' },
-      { n: '33', slug: 'kick-gta-rp',          name: '🚨 THE CITY · GTA RP' },
-      { n: '34', slug: 'kick-irl',             name: '📍 IRL · Kick' },
-      { n: '35', slug: 'kick-poker',           name: '♠ THE CARD ROOM · Kick Poker' },
-      { n: '36', slug: 'kick-sports-betting',  name: '📊 THE BOOK · Kick Sports' },
-      { n: '37', slug: 'kick-music',           name: '♪ THE STUDIO · Kick Music' },
-      { n: '38', slug: 'kick-asmr',            name: '☁ QUIET ROOM · Kick ASMR' },
-      { n: '39', slug: 'kick-talk-shows',      name: '🎙 THE SHOW · Kick Talk' },
-      { n: '40', slug: 'kick-educational',     name: '📚 THE CLASSROOM · Kick Edu' },
+      { n: '01', slug: 'live-streamer-cool',   name: 'Live Streamer — Cool/Tech', desc: 'General-purpose layout for streamers: a clean cool-toned shell with moderation channels, clip request flow, and a schedule board. Suits tech, variety, and lifestyle channels.' },
+      { n: '02', slug: 'kick-variety',         name: 'Kick Variety Streamer', desc: 'Kick-native variety setup: vertical-channel sections, clip drops, raid coordination, and a schedule that maps to kick&rsquo;s category system.' },
+      { n: '03', slug: 'twitch-variety',       name: 'Twitch Variety Streamer', desc: 'Twitch-focused variety layout: clip request pipeline, highlight archive, and emote-only channels. Structured for twitch drops and subscription perks.' },
+      { n: '04', slug: 'vtuber-kawaii',        name: 'VTuber ✿ Kawaii', desc: 'Pastel VTuber layout: fan-art gallery, model update announcements, karaoke nights, and a cozy voice lounge. Optimized for a friendly, family-friendly vibe.' },
+      { n: '05', slug: 'vtuber-edgy',          name: '⛧ VTuber :: NULL', desc: 'Dark, industrial VTuber shell: glitch accents, role-gated lore channels, and an archive for character drops. Built for a mysterious, high-energy aesthetic.' },
+      { n: '06', slug: 'cozy-chatting',        name: '☕ cozy corner', desc: 'Slow-paced community layout: text-first channels, a quiet voice room, reading/book club sections, and no aggressive moderation noise. For low-key hanging out.' },
+      { n: '07', slug: 'retro-gamer',          name: '▶ PRESS START ◀', desc: 'Nostalgic retro gaming hub: console-era channel naming, a high-score board, ROM-hack discussion, and a CRT-style aesthetic. For classic and preservation communities.' },
+      { n: '08', slug: 'horror',               name: '🩸 the crypt', desc: 'Spooky horror community layout: dark palette, creepy channel names, a creepypasta archive, and a ghost-hunting voice room. For horror fans and dark-themed servers.' },
+      { n: '09', slug: 'fps-tactical',         name: '⌖ TACTICAL // OPS', desc: 'Tactical shooter layout: squad recruitment channels, loadout discussion, map callout reference, and a scrims section with role-gated access.' },
+      { n: '10', slug: 'mmo-fantasy',          name: '⚔ The Guildhall', desc: 'Guild management layout: raid roster channels, loot council discussion, calendar integration, and tiered role hierarchy for officer/guild structure.' },
+      { n: '11', slug: 'speedrunner',          name: '⏱ any% hub', desc: 'Speedrunning layout: run submission pipeline, category discussion boards, timer/leaderboard channels, and a runs archive indexed by game and category.' },
+      { n: '12', slug: 'racing-sim',           name: '🏁 Pit Lane', desc: 'Sim racing layout: telemetry sharing, setup tuning discussion, league standings, and a race-night voice channel with event scheduling built in.' },
+      { n: '13', slug: 'minecraft',            name: '⛏ Overworld', desc: 'Minecraft community layout: build showcase gallery, seed sharing, server status channel, and a survival/creative section split with proper permission gating.' },
+      { n: '14', slug: 'roblox',               name: '🧩 ROBLOX HUB', desc: 'Roblox-focused layout: game showcase channels, trading hub, group shout integration, and a scripts/development discussion section for builders.' },
+      { n: '15', slug: 'valorant-cs',          name: '▲ RANKED HUB', desc: 'Competitive FPS hub: ranked climb discussion, agent/weapon tier lists, VOD review channels, and a match-finding section with role-gated access.' },
+      { n: '16', slug: 'moba',                 name: '⚔ THE RIFT', desc: 'MOBA layout: draft pick discussion, build guides, ranked ladder channels, and a VOD review section. Structured for league/dota-style team play.' },
+      { n: '17', slug: 'fortnite',            name: '🪂 DROP ZONE', desc: 'Fortnite community layout: creative mode showcase, squad finder, tournament announcements, and a bug-report channel for patch-day issues.' },
+      { n: '18', slug: 'irl-travel',           name: '🌍 the road', desc: 'IRL/travel streaming layout: location announcements, trip itinerary channels, gear discussion, and a photo diary section for post-trip content.' },
+      { n: '19', slug: 'music-dj',             name: '♪ THE BOOTH', desc: 'Music/DJ layout: track share channels, request queue, mix archive, and a live-set coordination section with scheduled voice rooms.' },
+      { n: '20', slug: 'art-streamer',         name: '🎨 the studio', desc: 'Art community layout: work-in-progress showcase, critique channels, commission info, and a process gallery organized by medium and style.' },
+      { n: '21', slug: 'coding-dev',           name: '> devstream', desc: 'Dev-stream layout: code snippet sharing, pair-programming channels, project showcase, and a help/debug section with language-specific channels.' },
+      { n: '22', slug: 'cooking',              name: '🍳 the kitchen', desc: 'Cooking community layout: recipe sharing with ingredient tags, meal prep discussions, live-cook coordination, and a photo archive of finished dishes.' },
+      { n: '23', slug: 'fitness',              name: '💪 THE GYM', desc: 'Fitness layout: workout logging channels, progress photo sections, nutrition discussion, and a challenge tracker for community goals.' },
+      { n: '24', slug: 'asmr',                 name: '☁ soft room', desc: 'ASMR community layout: trigger discussion, recording gear talk, a quiet-hours channel, and a content archive sorted by type and intensity.' },
+      { n: '25', slug: 'fashion-beauty',       name: '✨ THE RUNWAY', desc: 'Fashion/beauty layout: outfit showcase, haul discussions, routine sharing, and a lookbook archive organized by season and style.' },
+      { n: '26', slug: 'chess-strategy',       name: '♞ the board', desc: 'Chess layout: puzzle-of-the-day channels, game analysis discussion, opening theory sections, and a ladder/tournament coordinator.' },
+      { n: '27', slug: 'podcast',              name: '🎙 THE SHOW', desc: 'Podcast layout: episode discussion threads, guest booking, clip sharing, and a listener questions section that feeds into show planning.' },
+      { n: '28', slug: 'indie-games',          name: '✦ INDIE HUB', desc: 'Indie game dev layout: devlog channels, playtesting coordination, asset sharing, and a showcase section for member projects.' },
+      { n: '29', slug: 'streamer-team',         name: '⬢ THE HOUSE', desc: 'Multi-streamer team layout: collab scheduling, shared asset library, per-streamer sections with unified moderation, and a team chat gated to members.' },
+      { n: '30', slug: 'charity-marathon',     name: '♥ MARATHON HQ', desc: 'Charity event layout: donation tracking, schedule relay, volunteer coordination, and a live-updates channel for fundraising totals.' },
+      { n: '31', slug: 'kick-slots',            name: '🎰 THE FLOOR · Kick Slots', desc: 'Kick slots community: bet discussion, win/loss tracking channels, responsible-gaming notice, and a VIP section with role-gated access.' },
+      { n: '32', slug: 'kick-just-chatting',    name: '💬 JUST CHATTING · Kick', desc: 'Kick chat-focused layout: minimal channels designed for conversation, a topic-of-the-day board, and a raid-drop coordination section.' },
+      { n: '33', slug: 'kick-gta-rp',           name: '🚨 THE CITY · GTA RP', desc: 'GTA RP community layout: character sheets, whitelist application flow, faction channels, and an in-character OOC split with proper permission gating.' },
+      { n: '34', slug: 'kick-irl',             name: '📍 IRL · Kick', desc: 'Kick IRL streaming layout: location announcements, trip planning channels, gear checklists, and a post-stream clip archive.' },
+      { n: '35', slug: 'kick-poker',            name: '♠ THE CARD ROOM · Kick Poker', desc: 'Kick poker community: table coordination, hand history discussion, tournament brackets, and a bankroll tracking section.' },
+      { n: '36', slug: 'kick-sports-betting',   name: '📊 THE BOOK · Kick Sports', desc: 'Kick sports layout: pick discussion channels, odds comparison, live-match threads, and a results archive. Built around kick&rsquo;s sports categories.' },
+      { n: '37', slug: 'kick-music',            name: '♪ THE STUDIO · Kick Music', desc: 'Kick music community: track sharing, live-session coordination, gear discussion, and an archive of past performances organized by genre.' },
+      { n: '38', slug: 'kick-asmr',             name: '☁ QUIET ROOM · Kick ASMR', desc: 'Kick ASMR layout: trigger categories, recording setup discussion, a quiet coordination channel, and a content archive by type.' },
+      { n: '39', slug: 'kick-talk-shows',       name: '🎙 THE SHOW · Kick Talk', desc: 'Kick talk-show layout: episode discussion, guest booking, clip sharing, and a live-chat coordination section synced to the show schedule.' },
+      { n: '40', slug: 'kick-educational',      name: '📚 THE CLASSROOM · Kick Edu', desc: 'Kick education layout: course channels, study-group coordination, resource archive, and a Q&A section with role-gated instructor access.' },
     ];
 
     const img = document.getElementById('img');
     const counter = document.getElementById('counter');
     const nameEl = document.getElementById('name');
+    const descEl = document.getElementById('desc');
     const jump = document.getElementById('jump');
 
     // populate jump dropdown
@@ -184,6 +186,7 @@
       img.alt = `template ${t.n} preview`;
       counter.textContent = `#${t.n} · ${current + 1} / ${templates.length}`;
       nameEl.textContent = t.name;
+      descEl.innerHTML = t.desc;
       jump.value = String(current);
       preload(current + 1);
       preload(current - 1);
@@ -193,7 +196,8 @@
     document.getElementById('next').addEventListener('click', () => show(current + 1));
     jump.addEventListener('change', (e) => show(parseInt(e.target.value, 10)));
 
-    // initial preload of neighbors
+    // initial render + preload of neighbors
+    show(0);
     preload(1);
     preload(templates.length - 1);
 

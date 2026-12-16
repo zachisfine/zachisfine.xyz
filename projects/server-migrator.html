@@ -65,6 +65,25 @@
       <p class="prose">communities consolidating multiple servers into one, or moving content to a new home while keeping message history intact and authors looking right. built to be pausable and resumable across long-running migrations.</p>
     </section>
 
+    <section class="block">
+      <h2 class="label"><span class="mark"></span>the problem it solves</h2>
+      <p class="prose">discord has no native way to copy messages between servers, and naive export tools either lose author identity (everything replays as one webhook user) or die halfway through a long migration with no way to resume. server-migrator replays messages through webhooks so each original author keeps their name and avatar, paces itself against discord&rsquo;s rate limits, and exposes a live sse dashboard showing rate, eta, and an event stream of what&rsquo;s being moved. graceful stop-flag checks at multiple points mean you can pause mid-run, and the whole migration is resumable across multiple runs &mdash; including file attachments that exceed discord&rsquo;s size limits.</p>
+    </section>
+
+    <section class="block">
+      <h2 class="label"><span class="mark"></span>related</h2>
+      <div class="related">
+        <a href="/projects/discord-auditor.html">
+          <p class="related__title">discord-auditor</p>
+          <p class="related__desc">security audits for discord servers</p>
+        </a>
+        <a href="/projects/role-icon-ripper.html">
+          <p class="related__title">role-icon-ripper</p>
+          <p class="related__desc">bulk-download custom role icons from a guild</p>
+        </a>
+      </div>
+    </section>
+
     <footer class="foot muted">
       <p>&copy; 2026 zachisfine &middot; <a href="/">home</a></p>
     </footer>

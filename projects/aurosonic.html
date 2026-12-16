@@ -63,6 +63,25 @@
       <p class="prose">self-hosters who want a music bot they actually control &mdash; no premium tier gating skip commands, no queue wiped by a random reboot, no ad breaks between tracks. built for one server or a small handful, not a public monetized fleet.</p>
     </section>
 
+    <section class="block">
+      <h2 class="label"><span class="mark"></span>the problem it solves</h2>
+      <p class="prose">most public music bots treat queues as ephemeral: a restart, a crash, or a redeploy wipes them. aurosonic persists the queue to disk per guild, so a bot restart resumes exactly where it left off &mdash; same track, same position, same queue order. it also pipes ffmpeg directly instead of relying on discord&rsquo;s built-in playback, which means youtube, soundcloud, and direct-link sources all work through one consistent path with per-guild volume control.</p>
+    </section>
+
+    <section class="block">
+      <h2 class="label"><span class="mark"></span>related</h2>
+      <div class="related">
+        <a href="/projects/translate.html">
+          <p class="related__title">translate</p>
+          <p class="related__desc">right-click translation bot for multi-language servers</p>
+        </a>
+        <a href="/projects/discord-spades.html">
+          <p class="related__title">discord-spades</p>
+          <p class="related__desc">full spades card game with restart-safe game state</p>
+        </a>
+      </div>
+    </section>
+
     <footer class="foot muted">
       <p>&copy; 2026 zachisfine &middot; <a href="/">home</a></p>
     </footer>
