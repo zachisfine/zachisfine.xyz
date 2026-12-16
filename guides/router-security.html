@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>router security &middot; zachisfine</title>
+  <meta name="description" content="Harden a MikroTik router: services lockdown, interface zones, DNS enforcement, egress allowlists, geo-blocking, per-device QoS, and verification that your rules actually fire." />
+  <link rel="canonical" href="https://zachisfine.xyz/guides/router-security.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="router security" />
+  <meta property="og:description" content="MikroTik hardening: services, zones, DNS enforcement, egress allowlists, QoS &mdash; with verification." />
+  <meta property="og:url" content="https://zachisfine.xyz/guides/router-security.html" />
+  <meta property="og:image" content="https://zachisfine.xyz/og-image.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <button type="button" class="theme-toggle" aria-label="toggle light/dark theme">
+    <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+    <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-5-3h10v1.5H7V4zm0 16h10v1.5H7V20zM2 11h1.5v2H2v-2zm18.5 0H22v2h-1.5v-2zM4.22 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zm12.72 12.72 1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM4.22 18.36l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM16.94 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06z"/></svg>
+  </button>
+  <div class="parallax" aria-hidden="true">
+    <div class="parallax__grid"></div>
+    <div class="parallax__glow parallax__glow--a"></div>
+    <div class="parallax__glow parallax__glow--b"></div>
+    <div class="parallax__glow parallax__glow--c"></div>
+  </div>
+  <main class="page">
+    <a class="back" href="/">&larr; back</a>
+
+    <header class="hero">
+      <h1 class="name">router security</h1>
+      <p class="tagline">harden a mikrotik router: services, zones, dns enforcement, egress allowlists, and proof it works</p>
+      <div class="meta-row">
+        <span class="tag-pill">mikrotik</span>
+        <span class="tag-pill">routeros</span>
+        <span class="tag-pill">firewall</span>
+        <span class="tag-pill">dns</span>
+        <span class="tag-pill">qos</span>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="on this page">
+      <p class="toc__title">on this page</p>
+      <ul class="toc__list">
+        <li><a href="#model">the security model</a></li>
+        <li><a href="#services">services &amp; management</a></li>
+        <li><a href="#zones">zones &amp; isolation</a></li>
+        <li><a href="#dns">dns enforcement</a></li>
+        <li><a href="#egress">egress allowlists</a></li>
+        <li><a href="#geo">geo-blocking &amp; scan guards</a></li>
+        <li><a href="#qos">per-device qos</a></li>
+        <li><a href="#verify">verify, don&rsquo;t assume</a></li>
+        <li><a href="#related">related</a></li>
+      </ul>
+    </nav>
+
+    <section class="block reveal" id="model">
+      <h2 class="label"><span class="mark"></span>the security model</h2>
+      <figure class="diagram" role="img" aria-label="network topology diagram: wan to router with default-deny inbound, then three lan zones with dns enforcement and egress allowlists">
+        <svg viewBox="0 0 920 560" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
+            </marker>
+          </defs>
+
+          <!-- WAN -->
+          <rect x="20" y="220" width="150" height="90" rx="8" fill="var(--panel)" stroke="var(--border)" stroke-width="1.5"/>
+          <text x="95" y="255" text-anchor="middle" fill="var(--heading)" font-size="15" font-weight="600">wan</text>
+          <text x="95" y="278" text-anchor="middle" fill="var(--muted)" font-size="12">internet</text>
+          <text x="95" y="296" text-anchor="middle" fill="var(--muted)" font-size="12">scanners, probes</text>
+
+          <!-- Router -->
+          <rect x="230" y="180" width="200" height="170" rx="10" fill="var(--panel)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="330" y="215" text-anchor="middle" fill="var(--heading)" font-size="16" font-weight="700">router</text>
+          <text x="330" y="240" text-anchor="middle" fill="var(--muted)" font-size="12">filter platform</text>
+          <line x1="250" y1="255" x2="410" y2="255" stroke="var(--border)" stroke-width="1"/>
+          <text x="330" y="278" text-anchor="middle" fill="var(--text)" font-size="12">default-deny inbound</text>
+          <text x="330" y="296" text-anchor="middle" fill="var(--text)" font-size="12">scan guards, geo</text>
+          <text x="330" y="314" text-anchor="middle" fill="var(--text)" font-size="12">dns enforcement</text>
+          <text x="330" y="332" text-anchor="middle" fill="var(--text)" font-size="12">egress allowlists</text>
+
+          <!-- arrow wan -> router -->
+          <line x1="170" y1="265" x2="228" y2="265" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+          <!-- LAN zones -->
+          <rect x="520" y="40" width="380" height="130" rx="8" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="710" y="68" text-anchor="middle" fill="var(--heading)" font-size="14" font-weight="600">trusted-wired</text>
+          <text x="710" y="92" text-anchor="middle" fill="var(--muted)" font-size="12">desktops, servers, your machines</text>
+          <text x="710" y="112" text-anchor="middle" fill="var(--text)" font-size="12">full access &middot; mgmt ports reachable</text>
+          <text x="710" y="132" text-anchor="middle" fill="var(--text)" font-size="12">uncapped egress</text>
+
+          <rect x="520" y="200" width="380" height="130" rx="8" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.5"/>
+          <text x="710" y="228" text-anchor="middle" fill="var(--heading)" font-size="14" font-weight="600">wifi</text>
+          <text x="710" y="252" text-anchor="middle" fill="var(--muted)" font-size="12">laptops, phones</text>
+          <text x="710" y="272" text-anchor="middle" fill="var(--text)" font-size="12">internet + trusted services</text>
+          <text x="710" y="292" text-anchor="middle" fill="var(--text)" font-size="12">no mgmt ports &middot; pcq fair-share</text>
+
+          <rect x="520" y="360" width="380" height="130" rx="8" fill="var(--panel)" stroke="var(--warn-border)" stroke-width="1.5"/>
+          <text x="710" y="388" text-anchor="middle" fill="var(--heading)" font-size="14" font-weight="600">guest</text>
+          <text x="710" y="412" text-anchor="middle" fill="var(--muted)" font-size="12">visitors, iot</text>
+          <text x="710" y="432" text-anchor="middle" fill="var(--text)" font-size="12">internet-only (80/443) &middot; client-isolated</text>
+          <text x="710" y="452" text-anchor="middle" fill="var(--text)" font-size="12">pcq fair-share &middot; nothing else</text>
+
+          <!-- router -> zones -->
+          <line x1="430" y1="230" x2="518" y2="105" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <line x1="430" y1="265" x2="518" y2="265" stroke="var(--blue)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <line x1="430" y1="300" x2="518" y2="425" stroke="var(--warn-border)" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+          <!-- zone isolation (cross-zone drop) -->
+          <line x1="710" y1="172" x2="710" y2="198" stroke="var(--err)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="710" y1="332" x2="710" y2="358" stroke="var(--err)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="745" y="189" fill="var(--err)" font-size="11">cross-zone drop</text>
+          <text x="745" y="349" fill="var(--err)" font-size="11">cross-zone drop</text>
+
+          <!-- dns resolver -->
+          <rect x="20" y="430" width="150" height="80" rx="8" fill="var(--panel)" stroke="var(--border)" stroke-width="1.5"/>
+          <text x="95" y="462" text-anchor="middle" fill="var(--heading)" font-size="13" font-weight="600">dns resolver</text>
+          <text x="95" y="484" text-anchor="middle" fill="var(--muted)" font-size="11">unbound / bind9</text>
+          <text x="95" y="500" text-anchor="middle" fill="var(--muted)" font-size="11">forced via dst-nat</text>
+
+          <!-- dns enforcement arrow -->
+          <line x1="170" y1="470" x2="518" y2="430" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+          <text x="330" y="440" fill="var(--accent)" font-size="11">all clients &rarr; resolver</text>
+        </svg>
+        <figcaption>every packet crosses this choke point: inbound default-deny, forced dns, and per-zone egress policy.</figcaption>
+      </figure>
+      <div class="tldr">
+        <span class="tldr__label">tl;dr</span>
+        <p>a home router is the one device every packet on your network traverses. treat it as a filter platform: default-deny inbound on wan, zone-isolated lan, dns you control, egress you allowlist, and counters that prove every rule actually fires.</p>
+      </div>
+      <p class="prose">most people&rsquo;s mental model of router security ends at &ldquo;change the admin password and enable the firewall.&rdquo; that&rsquo;s a start, not a posture. the router is your only choke point: it sees every connection between your lan and the internet, so it&rsquo;s where you enforce dns, segment zones, block scanners, and catch the one device that does something it shouldn&rsquo;t. mikrotik&rsquo;s routeros is a full firewall platform &mdash; the same rule engine that runs enterprise edge routers ships on a $60 home box &mdash; which means the hardening work below is the same work a corporate netop does, minus the compliance paperwork.</p>
+      <p class="prose">the layout below assumes a typical home topology: one wan link, three lan zones (trusted wired, trusted wifi, guest), and a local resolver. every section is independently applicable &mdash; skip what you don&rsquo;t need, but don&rsquo;t skip verification.</p>
+    </section>
+
+    <section class="block reveal" id="services">
+      <h2 class="label"><span class="mark"></span>services &amp; management</h2>
+      <div class="tldr">
+        <span class="tldr__label">tl;dr</span>
+        <p>disable every service you don&rsquo;t use. restrict the ones you keep to your trusted wired subnet. never expose management to wifi or guest clients.</p>
+      </div>
+      <p class="prose">routeros ships with a pile of services enabled or half-enabled out of the box. audit them:</p>
+      <ul class="feature-list">
+        <li><code>/ip/service</code> &mdash; ftp, telnet, www, api, and api-ssl are legacy attack surface. disable what you don&rsquo;t use. winbox and ssh stay enabled but get <code>address=192.168.1.0/24</code> so only the trusted wired subnet can reach them</li>
+        <li><code>available-from</code> on every service &mdash; an empty value means all interfaces, which is how the reverse-proxy service ends up listening on wan with a self-signed cert. set it explicitly</li>
+        <li>no port forwards &mdash; if your wan-facing rules list shows zero dst-nat entries, your inbound surface is literally zero. that&rsquo;s the goal</li>
+        <li>cloud ddns &mdash; if you&rsquo;re not using it, disable it. back-to-home-vpn and similar cloud features are another remote entry point you don&rsquo;t want</li>
+      </ul>
+      <div class="callout--warn">
+        <span class="callout__label">gotcha</span>
+        routeros 7&rsquo;s reverse-proxy service listens on 443 by default. if it&rsquo;s enabled with no certificate and no backend rules, it&rsquo;s a port open to the world for no reason. disable it unless you&rsquo;re actively using it for something specific.
+      </div>
+    </section>
+
+    <section class="block reveal" id="zones">
+      <h2 class="label"><span class="mark"></span>zones &amp; isolation</h2>
+      <div class="tldr">
+        <span class="tldr__label">tl;dr</span>
+        <p>split the lan into interface-list zones &mdash; trusted wired, trusted wifi, guest &mdash; and firewall between them. a guest laptop should never reach your nas. your smart tv should never reach your laptop.</p>
+      </div>
+      <p class="prose">the default home-router mindset is one flat lan where every device can talk to every device. that&rsquo;s how a compromised iot device becomes a pivot to everything else. instead, define interface lists (or vlans) and firewall between them:</p>
+      <ul class="feature-list">
+        <li><strong>trusted-wired</strong> &mdash; your desktops, servers, and anything you control. full access, can reach management interfaces</li>
+        <li><strong>wifi</strong> &mdash; your laptops and phones. can reach the internet and your trusted services, but not management ports</li>
+        <li><strong>guest</strong> &mdash; visitors and iot. internet-only, client-isolated so devices can&rsquo;t see each other</li>
+      </ul>
+      <p class="prose">cross-zone rules go in the forward chain: drop wifi&rarr;wired except for explicitly allowed services, drop guest&rarr;everything except dns and wan-bound traffic, and drop guest&rarr;guest. enable <code>client-isolation</code> on the wifi and guest ssids so even within a zone, devices can&rsquo;t talk to each other. the result: a guest device can browse the web and nothing else, and a compromised iot box can&rsquo;t touch your file server.</p>
+      <div class="callout--warn">
+        <span class="callout__label">gotcha</span>
+        client isolation kills printer discovery, cast, and any lan protocol that relies on broadcast or multicast. if you need those on wifi, carve out the specific ports (mdns 5353, etc.) instead of dropping isolation entirely.
+      </div>
+    </section>
+
+    <section class="block reveal" id="dns">
+      <h2 class="label"><span class="mark"></span>dns enforcement</h2>
+      <div class="tldr">
+        <span class="tldr__label">tl;dr</span>
+        <p>run a resolver you control, force every client to use it via dst-nat, block direct port 53 egress, and close the DoH/DoT bypass paths. otherwise every filter rule you write is a suggestion.</p>
+      </div>
+      <p class="prose">a firewall that can&rsquo;t see the dns is a firewall that can&rsquo;t block anything. clients can resolve any domain they want through a direct dns call, and your content filters, blocklists, and logging all miss it. the fix is a three-layer enforcement:</p>
+      <ul class="feature-list">
+        <li><strong>run the resolver</strong> &mdash; unbound or bind9 on a box inside your network. it does recursion, caching, and (with a blocklist plugin) blocking. this is your single source of truth for name resolution</li>
+        <li><strong>force the path</strong> &mdash; a dst-nat rule redirects any lan client&rsquo;s port 53 traffic to your resolver, no matter what dns server the client is configured with (dhcp option or hardcoded). mark the connection so hairpin masquerade works when a client queries the resolver from inside the lan</li>
+        <li><strong>block the bypass</strong> &mdash; drop any lan client&rsquo;s direct port 53 egress to anything that isn&rsquo;t your resolver. this catches devices with hardcoded dns (8.8.8.8, 1.1.1.1)</li>
+      </ul>
+      <p class="prose">the layer most people miss: <strong>DoH and DoT</strong>. modern apps can resolve names over dns-over-tls (port 853) or dns-over-https (port 443), which looks like ordinary https traffic and slips past port-53 rules. close it with an address-list of known resolvers (cloudflare, google, quad9, nextdns, controld, &hellip;) and drop 853 plus 443 to those destinations. it&rsquo;s a cat-and-mouse game &mdash; new resolvers appear &mdash; so treat the list as a living document, not a one-time config.</p>
+      <div class="callout--warn">
+        <span class="callout__label">gotcha</span>
+        DoH to an unlisted resolver (a personal nextdns setup on :443, say) still bypasses enforcement. the list covers the famous ones; a determined app can still resolve around you. this is defense-in-depth, not airtight &mdash; but it raises the bar from &ldquo;trivial&rdquo; to &ldquo;requires effort,&rdquo; which is the realistic goal.
+      </div>
+    </section>
+
+    <section class="block reveal" id="egress">
+      <h2 class="label"><span class="mark"></span>egress allowlists</h2>
+      <div class="tldr">
+        <span class="tldr__label">tl;dr</span>
+        <p>default-deny outbound on guest and wifi zones: only 80/443 (tcp+udp), ntp, and explicitly-listed services get through. wired stays open for your own workflow. the allowlist is where the real security value lives.</p>
+      </div>
+      <p class="prose">inbound filtering protects you from the internet. egress filtering protects you from <em>your own network</em> &mdash; the compromised iot device, the malware on a guest laptop, the app that phones home to a c2 server. the pattern:</p>
+      <ul class="feature-list">
+        <li><strong>guest zone</strong> &mdash; allow tcp 80/443 and udp 443 (quic) only. everything else drops. guests browse the web, nothing more</li>
+        <li><strong>wifi zone</strong> &mdash; same base, plus whatever your devices legitimately need (game ports, voice, etc.)</li>
+        <li><strong>wired zone</strong> &mdash; open egress for your own machines; you know what runs there</li>
+        <li><strong>allowlist the exceptions</strong> &mdash; when a device needs a port, add a specific rule (dst-port + dst-address-list), not a zone-wide hole. every exception is a documented decision</li>
+      </ul>
+      <p class="prose">the payoff is visibility. with default-deny plus logging, every dropped packet is a device trying to reach something it shouldn&rsquo;t. a streambox probing port 8080 on a hundred different ips overnight shows up in your logs &mdash; you find out about weird behavior <em>before</em> it becomes an incident. run the egress chain in log-only observer mode first if you want to see what a strict policy would catch before you enforce it.</p>
+    </section>
+
+    <section class="block reveal" id="geo">
+      <h2 class="label"><span class="mark"></span>geo-blocking &amp; scan guards</h2>
+      <div class="tldr">
+        <span class="tldr__label">tl;dr</span>
+        <p>routeros has no built-in geoip, but address-lists + a cron refresh get you 90% of it. run geo rules in log-only mode first, promote to drop when the logs are clean. pair with connection-limit scan guards on wan.</p>
+      </div>
+      <p class="prose">the standard approach: pull a country&rsquo;s cidr ranges into an address-list (<code>GEO-BLOCK</code>), then match inbound wan traffic from that list. start with <code>action=log</code> and let it run for a week &mdash; you&rsquo;ll learn which countries actually hit you (usually a long tail of scanners from a handful of ranges) and whether legitimate traffic would be caught. when the logs are clean, flip the rules to <code>action=drop</code>:</p>
+      <ul class="feature-list">
+        <li>refresh the cidr list on a schedule &mdash; geo ranges change; a stale list is a stale defense</li>
+        <li>keep the list tight &mdash; blocking entire countries breaks legitimate services; block the abusive ranges you actually see</li>
+        <li>geo-blocking is noise reduction, not security. the real protection is the default-deny wan policy underneath it</li>
+      </ul>
+      <p class="prose">scan guards are the cheap complement: a <code>connection-limit</code> rule on wan that drops sources opening more than N new connections per second kills most port scanners and syn-flood attempts with two rules. note that raw/prerouting chains don&rsquo;t support connection-limit &mdash; put these in filter/prerouting, which fires before the forward chain, and they&rsquo;ll catch scans before any other rule sees them.</p>
+    </section>
+
+    <section class="block reveal" id="qos">
+      <h2 class="label"><span class="mark"></span>per-device qos (pcq)</h2>
+      <div class="tldr">
+        <span class="tldr__label">tl;dr</span>
+        <p>pcq gives every device its own fair-share bucket automatically &mdash; no per-host config, new devices covered on first packet. the two traps: fasttrack bypasses the queues, and tree queues only see traffic egressing their parent.</p>
+      </div>
+      <p class="prose">per-host bandwidth caps via simple queues work but don&rsquo;t scale &mdash; every new device needs a new queue. pcq (per connection queue) solves it: classify by source/destination address, and every device gets its own bucket under a shared parent. wifi devices get, say, 5M up / 100M down each; wired devices stay uncapped because they&rsquo;re never marked.</p>
+      <p class="prose">the setup that works:</p>
+      <ul class="feature-list">
+        <li><strong>queue types</strong> &mdash; <code>pcq-rate</code> is a queue-type property, not a tree-queue property; you must define custom queue types (<code>kind=pcq</code>, <code>pcq-classifier=src-address</code> for upload, <code>dst-address</code> for download)</li>
+        <li><strong>mangle marks</strong> &mdash; pcq needs <em>packet</em> marks (prerouting marks upload by in-interface, postrouting marks download by out-interface), not connection marks. mark both wifi and guest zones</li>
+        <li><strong>tree queues</strong> &mdash; upload queue parent&rsquo;s to the wan interface; download queue parent&rsquo;s to <code>global</code>, because download traffic egresses the bridge side and never traverses the wan interface. parent=ether1 on the download queue silently never binds</li>
+        <li><strong>fasttrack exclusion</strong> &mdash; fasttrack offloads established flows and skips queues entirely. add accept rules for wifi/guest established+related <em>before</em> the fasttrack rule, matching both directions (in-interface for upload, out-interface for download)</li>
+      </ul>
+      <div class="callout--warn">
+        <span class="callout__label">gotcha</span>
+        two failure modes hide here. first, exclusion rules with <code>action=passthrough</code> only continue evaluation &mdash; the packet still hits fasttrack and gets offloaded; use <code>action=accept</code> to terminate the walk. second, download packets enter on wan and exit to the bridge, so an exclusion that only matches in-interface never sees them. both bugs produce a config that looks correct but doesn&rsquo;t shape anything &mdash; verify with speed tests and queue counters, not just rule listings.
+      </div>
+    </section>
+
+    <section class="block reveal" id="verify">
+      <h2 class="label"><span class="mark"></span>verify, don&rsquo;t assume</h2>
+      <div class="tldr">
+        <span class="tldr__label">tl;dr</span>
+        <p>every rule is a hypothesis until a counter proves it. check that drops increment, that allowlists are actually enforcing, and that logging isn&rsquo;t quietly filling your nand.</p>
+      </div>
+      <p class="prose">the most common failure in router hardening isn&rsquo;t a wrong rule &mdash; it&rsquo;s a rule that <em>looks</em> right and silently does nothing. the verification loop:</p>
+      <ul class="feature-list">
+        <li><strong>counters on every drop rule</strong> &mdash; <code>/ip/firewall/filter/print</code> shows hit counts. a drop rule with zero hits is either protecting you perfectly or not matching at all. confirm with a test (a known-blocked port, a guest device reaching a blocked service)</li>
+        <li><strong>log-only observer mode</strong> &mdash; run strict policies as log-first (<code>WOULD-DROP</code> style) before enforcing. you see exactly what would break, then promote. this is how you avoid locking yourself out or breaking a device you forgot about</li>
+        <li><strong>egress counters prove enforcement</strong> &mdash; if your egress allowlist shows thousands of dropped packets, it&rsquo;s working. if it shows zero, either nothing is blocked or your rules never match &mdash; distinguish the two with a deliberate test</li>
+        <li><strong>log volume is a real cost</strong> &mdash; logging rules write to flash. on a router with 128MB nand, sustained packet-level logging wears the storage. check <code>/system/routerboard/print</code> for bad-blocks and free space, and prefer summary logging or sampled logs over per-packet</li>
+        <li><strong>flow analysis for the unknown</strong> &mdash; when something on the network misbehaves, nfcapd flow data + router syslog is the forensic pair. it answers &ldquo;what is this device talking to, when, and how much&rdquo; without touching the endpoint</li>
+      </ul>
+      <p class="prose">one more layer: ip source guard. on wired ports, a device can spoof any lan ip. an address-list of known hosts (ip + mac pairs) with accept rules placed before your phase rules means a spoofed mac gets dropped at the forward chain. it&rsquo;s the difference between &ldquo;guest can&rsquo;t reach the nas&rdquo; and &ldquo;guest can&rsquo;t <em>pretend to be</em> the nas.&rdquo;</p>
+    </section>
+
+    <section class="block reveal" id="related">
+      <h2 class="label"><span class="mark"></span>related</h2>
+      <div class="related">
+        <a href="/guides/network-privacy.html">
+          <p class="related__title">network privacy</p>
+          <p class="related__desc">vpns, upnp exposure, firewall defaults, and ztna &mdash; the client-side companion to this guide</p>
+        </a>
+        <a href="/guides/keyword-alerting.html">
+          <p class="related__title">keyword alerting</p>
+          <p class="related__desc">catch mentions of your name, phone, or address on the open web &mdash; the monitoring layer</p>
+        </a>
+      </div>
+    </section>
+
+    <footer class="foot muted">
+      <p>&copy; 2026 zachisfine &middot; <a href="/">home</a> &middot; <a href="/guides/network-privacy.html">network privacy</a> &middot; <a href="/guides/keyword-alerting.html">keyword alerting</a></p>
+    </footer>
+  </main>
+  <script src="/parallax.js" defer></script>
+  <script src="/site.js" defer></script>
+</body>
+</html>
