@@ -1,0 +1,102 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>flaky-gate &middot; zachisfine</title>
+  <meta name="description" content="GitHub Action that detects flaky tests and gates CI on deterministic failures only. Pure statistics — no AI." />
+  <link rel="canonical" href="https://zachisfine.xyz/projects/flaky-gate.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="flaky-gate &middot; zachisfine" />
+  <meta property="og:description" content="GitHub Action that detects flaky tests and gates CI on deterministic failures only. Pure statistics — no AI." />
+  <meta property="og:url" content="https://zachisfine.xyz/projects/flaky-gate.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <button type="button" class="theme-toggle" aria-label="toggle light/dark theme">
+    <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+    <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-5-3h10v1.5H7V4zm0 16h10v1.5H7V20zM2 11h1.5v2H2v-2zm18.5 0H22v2h-1.5v-2zM4.22 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zm12.72 12.72 1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM4.22 18.36l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM16.94 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06z"/></svg>
+  </button>
+  <div class="parallax" aria-hidden="true">
+    <div class="parallax__grid"></div>
+    <div class="parallax__glow parallax__glow--a"></div>
+    <div class="parallax__glow parallax__glow--b"></div>
+    <div class="parallax__glow parallax__glow--c"></div>
+  </div>
+  <main class="page">
+    <a class="back" href="/">&larr; back</a>
+    <header class="hero">
+      <h1 class="name">flaky-gate</h1>
+      <p class="tagline">github action that gates ci on deterministic failures only</p>
+      <div class="meta-row">
+        <span class="tag-pill">github action</span>
+        <span class="tag-pill">node</span>
+        <span class="tag-pill">junit</span>
+        <span class="tag-pill">no ai</span>
+      </div>
+    </header>
+
+    <section class="block reveal">
+      <h2 class="label"><span class="mark"></span>quick start</h2>
+      <div class="code-block">
+        <pre><code>- name: flaky gate
+  uses: zachisfine/flaky-gate@v1
+  with:
+    command: npm test
+    result-file: junit.xml</code></pre>
+      </div>
+      <p class="prose"><a href="https://github.com/zachisfine/flaky-gate" target="_blank" rel="noopener noreferrer">github.com/zachisfine/flaky-gate</a></p>
+    </section>
+
+    <section class="block reveal">
+      <h2 class="label"><span class="mark"></span>features</h2>
+      <ul class="feature-list">
+        <li>runs your test command and parses junit xml results</li>
+        <li>tracks per-test pass/fail history across commits</li>
+        <li>auto-quarantines flaky tests after repeated mixed results</li>
+        <li>fails ci only on deterministic (non-flaky) failures</li>
+        <li>step summary report with flaky + deterministic breakdown</li>
+        <li>optional pr comment with the full report</li>
+        <li>pure statistics — no ai, no ml, no network calls</li>
+      </ul>
+    </section>
+
+    <section class="block reveal">
+      <h2 class="label"><span class="mark"></span>intended for</h2>
+      <p class="prose">teams whose ci gets blocked by tests that pass on one commit and fail on the next for reasons unrelated to the change. flaky-gate lets you quarantine those tests into a tracked list, keeps the history visible, and fails the build only when failures are deterministic &mdash; so real regressions still block merges while flake noise stops doing it.</p>
+    </section>
+
+    <section class="block reveal">
+      <h2 class="label"><span class="mark"></span>the problem it solves</h2>
+      <p class="prose">flaky tests erode trust in ci: when red builds get dismissed as &ldquo;just a flake,&rdquo; real regressions slip through. flaky-gate makes the distinction mechanical. it runs your suite, parses junit xml, and keeps per-test history keyed by stable test ids. a test with mixed pass/fail history is flagged flaky and can be auto-quarantined; a test that fails consistently with the same normalized failure message is deterministic and blocks the gate. failure messages are normalized (durations, addresses, timestamps stripped) so identical root causes match across runs. the whole thing is plain statistics &mdash; no ai, no external services.</p>
+    </section>
+
+    <section class="block reveal">
+      <h2 class="label"><span class="mark"></span>related</h2>
+      <div class="related">
+        <a href="/projects/discord-auditor.html">
+          <p class="related__title">discord-auditor</p>
+          <p class="related__desc">security audits for discord servers</p>
+        </a>
+        <a href="/projects/server-migrator.html">
+          <p class="related__title">server-migrator</p>
+          <p class="related__desc">discord-to-discord message migrator</p>
+        </a>
+      </div>
+    </section>
+
+    <footer class="foot muted">
+      <p>&copy; 2026 zachisfine &middot; <a href="/">home</a></p>
+    </footer>
+  </main>
+  <script src="/parallax.js" defer></script>
+  <script src="/site.js" defer></script>
+</body>
+</html>

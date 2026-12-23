@@ -1140,3 +1140,24 @@ select:focus-visible {
   text-align: center;
   line-height: 1.5;
 }
+
+.code-block {
+  margin: 8px 0 18px 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--tag-bg);
+  overflow-x: auto;
+}
+.code-block pre {
+  margin: 0;
+}
+.code-block code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--heading);
+  background: none;
+  padding: 0;
+  white-space: pre;
+}
