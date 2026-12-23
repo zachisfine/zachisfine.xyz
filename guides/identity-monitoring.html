@@ -23,12 +23,6 @@
     <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
     <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-5-3h10v1.5H7V4zm0 16h10v1.5H7V20zM2 11h1.5v2H2v-2zm18.5 0H22v2h-1.5v-2zM4.22 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zm12.72 12.72 1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM4.22 18.36l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM16.94 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06z"/></svg>
   </button>
-  <div class="parallax" aria-hidden="true">
-    <div class="parallax__grid"></div>
-    <div class="parallax__glow parallax__glow--a"></div>
-    <div class="parallax__glow parallax__glow--b"></div>
-    <div class="parallax__glow parallax__glow--c"></div>
-  </div>
   <main class="page">
     <a class="back" href="/">&larr; back</a>
 
@@ -53,7 +47,7 @@
       </ul>
     </nav>
 
-    <section class="block reveal" id="what">
+    <section class="block" id="what">
       <h2 class="label"><span class="mark"></span>what these services do</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -63,7 +57,7 @@
       <p class="prose">identity monitoring is a related but different feature: instead of removing you from broker sites, it watches for your ssn, email, or phone number showing up in breach dumps and dark-web marketplaces. many providers bundle both.</p>
     </section>
 
-    <section class="block reveal" id="pick">
+    <section class="block" id="pick">
       <h2 class="label"><span class="mark"></span>how to pick one</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr &mdash; what to actually compare</span>
@@ -79,7 +73,7 @@
       <p class="prose">every service in the list below covers the top-20 broker sites; where they differ is the long tail. cheaper providers cover 50&ndash;100 sites; the top tier covers 200+. what matters more than raw count is whether they cover the brokers that host <em>your</em> specific data &mdash; some brokers are regional, some are industry-specific. a free scan (most vendors offer one) will tell you where you actually show up before you commit.</p>
     </section>
 
-    <section class="block reveal" id="providers">
+    <section class="block" id="providers">
       <h2 class="label"><span class="mark"></span>provider list</h2>
       <p class="prose">roughly grouped by focus. no rankings &mdash; the right pick depends on your budget, family situation, and where your data has ended up.</p>
 
@@ -120,7 +114,7 @@
       </ul>
     </section>
 
-    <section class="block reveal" id="workflow">
+    <section class="block" id="workflow">
       <h2 class="label"><span class="mark"></span>how to actually use them</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr &mdash; the practical flow</span>
@@ -135,7 +129,7 @@
       <p class="prose">removal is not one-and-done. brokers scrape public records continuously; every time you register to vote, buy a house, get a marriage license, or change your driver&rsquo;s license address, the record propagates to a new batch of sites within a few weeks. a service that removes you once and never rescans is worse than useless &mdash; it gives you false confidence. anything you sign up for should do <em>at least</em> quarterly rescans and ideally monthly.</p>
     </section>
 
-    <section class="block reveal" id="gotchas">
+    <section class="block" id="gotchas">
       <h2 class="label"><span class="mark"></span>gotchas</h2>
       <ul class="feature-list">
         <li>most services can&rsquo;t remove court records, voter rolls, or business registrations &mdash; those are the source data. they can only remove downstream broker copies</li>
@@ -152,7 +146,6 @@
       <p>&copy; 2026 zachisfine &middot; <a href="/">home</a> &middot; <a href="/guides/keyword-alerting.html">keyword alerting guide</a> &middot; <a href="/guides/passwords.html">password hygiene</a></p>
     </footer>
   </main>
-  <script src="/parallax.js" defer></script>
   <script src="/site.js" defer></script>
 </body>
 </html>

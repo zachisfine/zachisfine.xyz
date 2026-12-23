@@ -23,12 +23,6 @@
     <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
     <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-5-3h10v1.5H7V4zm0 16h10v1.5H7V20zM2 11h1.5v2H2v-2zm18.5 0H22v2h-1.5v-2zM4.22 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zm12.72 12.72 1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM4.22 18.36l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM16.94 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06z"/></svg>
   </button>
-  <div class="parallax" aria-hidden="true">
-    <div class="parallax__grid"></div>
-    <div class="parallax__glow parallax__glow--a"></div>
-    <div class="parallax__glow parallax__glow--b"></div>
-    <div class="parallax__glow parallax__glow--c"></div>
-  </div>
   <main class="page">
     <a class="back" href="/">&larr; back</a>
 
@@ -57,7 +51,7 @@
       </ul>
     </nav>
 
-    <section class="block reveal" id="why">
+    <section class="block" id="why">
       <h2 class="label"><span class="mark"></span>why hooks</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -67,7 +61,7 @@
       <p class="prose">the catch: a hook is a program, and programs have bugs. a bad regex can brick your CLI or, worse, silently pass everything. the design section at the bottom covers how to make hooks that fail safe instead of fail open. the rest of this guide walks the lifecycle of a hardened agent stack, layer by layer.</p>
     </section>
 
-    <section class="block reveal" id="events">
+    <section class="block" id="events">
       <h2 class="label"><span class="mark"></span>the lifecycle</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -91,7 +85,7 @@
       <p class="prose">the key insight: <code>PreToolUse</code> is the only event that can <em>stop</em> an action. everything else observes, annotates, or records. so the security-critical logic lives in PreToolUse, and the rest of the stack supports it.</p>
     </section>
 
-    <section class="block reveal" id="taint">
+    <section class="block" id="taint">
       <h2 class="label"><span class="mark"></span>taint tracking</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -112,7 +106,7 @@
       </div>
     </section>
 
-    <section class="block reveal" id="guards">
+    <section class="block" id="guards">
       <h2 class="label"><span class="mark"></span>the guard hooks</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -139,7 +133,7 @@
       </div>
     </section>
 
-    <section class="block reveal" id="output">
+    <section class="block" id="output">
       <h2 class="label"><span class="mark"></span>output scrubbing</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -160,7 +154,7 @@
       </div>
     </section>
 
-    <section class="block reveal" id="memory">
+    <section class="block" id="memory">
       <h2 class="label"><span class="mark"></span>memory &amp; context hooks</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -181,7 +175,7 @@
       </div>
     </section>
 
-    <section class="block reveal" id="design">
+    <section class="block" id="design">
       <h2 class="label"><span class="mark"></span>design principles</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -198,7 +192,7 @@
       <p class="prose">one honest limit: hooks enforce <em>policy</em>, not <em>truth</em>. a guard can deny a command that matches a pattern, but it can&rsquo;t know whether the user actually wanted that command. the stack raises the bar from &ldquo;trivial&rdquo; to &ldquo;requires effort&rdquo; &mdash; which is the realistic goal for any defense against a determined attacker. combine it with the network-layer egress filtering from the <a href="/guides/router-security.html">router security guide</a> and you have enforcement at two layers the agent can&rsquo;t reach.</p>
     </section>
 
-    <section class="block reveal" id="related">
+    <section class="block" id="related">
       <h2 class="label"><span class="mark"></span>related</h2>
       <div class="related">
         <a href="/guides/ai-agent-git.html">
@@ -216,7 +210,6 @@
       <p>&copy; 2026 zachisfine &middot; <a href="/">home</a> &middot; <a href="/guides/ai-agent-git.html">ai agents &amp; git</a> &middot; <a href="/guides/router-security.html">router security</a></p>
     </footer>
   </main>
-  <script src="/parallax.js" defer></script>
   <script src="/site.js" defer></script>
 </body>
 </html>

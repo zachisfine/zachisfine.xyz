@@ -23,12 +23,6 @@
     <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
     <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-5-3h10v1.5H7V4zm0 16h10v1.5H7V20zM2 11h1.5v2H2v-2zm18.5 0H22v2h-1.5v-2zM4.22 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zm12.72 12.72 1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM4.22 18.36l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM16.94 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06z"/></svg>
   </button>
-  <div class="parallax" aria-hidden="true">
-    <div class="parallax__grid"></div>
-    <div class="parallax__glow parallax__glow--a"></div>
-    <div class="parallax__glow parallax__glow--b"></div>
-    <div class="parallax__glow parallax__glow--c"></div>
-  </div>
   <main class="page">
     <a class="back" href="/">&larr; back</a>
 
@@ -59,7 +53,7 @@
       </ul>
     </nav>
 
-    <section class="block reveal" id="model">
+    <section class="block" id="model">
       <h2 class="label"><span class="mark"></span>the security model</h2>
       <figure class="diagram" role="img" aria-label="network topology diagram: wan to router with default-deny inbound, then three lan zones with dns enforcement and egress allowlists">
         <svg viewBox="0 0 920 560" xmlns="http://www.w3.org/2000/svg">
@@ -138,7 +132,7 @@
       <p class="prose">the layout below assumes a typical home topology: one wan link, three lan zones (trusted wired, trusted wifi, guest), and a local resolver. every section is independently applicable &mdash; skip what you don&rsquo;t need, but don&rsquo;t skip verification.</p>
     </section>
 
-    <section class="block reveal" id="services">
+    <section class="block" id="services">
       <h2 class="label"><span class="mark"></span>services &amp; management</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -157,7 +151,7 @@
       </div>
     </section>
 
-    <section class="block reveal" id="zones">
+    <section class="block" id="zones">
       <h2 class="label"><span class="mark"></span>zones &amp; isolation</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -176,7 +170,7 @@
       </div>
     </section>
 
-    <section class="block reveal" id="dns">
+    <section class="block" id="dns">
       <h2 class="label"><span class="mark"></span>dns enforcement</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -195,7 +189,7 @@
       </div>
     </section>
 
-    <section class="block reveal" id="egress">
+    <section class="block" id="egress">
       <h2 class="label"><span class="mark"></span>egress allowlists</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -211,7 +205,7 @@
       <p class="prose">the payoff is visibility. with default-deny plus logging, every dropped packet is a device trying to reach something it shouldn&rsquo;t. a streambox probing port 8080 on a hundred different ips overnight shows up in your logs &mdash; you find out about weird behavior <em>before</em> it becomes an incident. run the egress chain in log-only observer mode first if you want to see what a strict policy would catch before you enforce it.</p>
     </section>
 
-    <section class="block reveal" id="geo">
+    <section class="block" id="geo">
       <h2 class="label"><span class="mark"></span>geo-blocking &amp; scan guards</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -226,7 +220,7 @@
       <p class="prose">scan guards are the cheap complement: a <code>connection-limit</code> rule on wan that drops sources opening more than N new connections per second kills most port scanners and syn-flood attempts with two rules. note that raw/prerouting chains don&rsquo;t support connection-limit &mdash; put these in filter/prerouting, which fires before the forward chain, and they&rsquo;ll catch scans before any other rule sees them.</p>
     </section>
 
-    <section class="block reveal" id="qos">
+    <section class="block" id="qos">
       <h2 class="label"><span class="mark"></span>per-device qos (pcq)</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -246,7 +240,7 @@
       </div>
     </section>
 
-    <section class="block reveal" id="verify">
+    <section class="block" id="verify">
       <h2 class="label"><span class="mark"></span>verify, don&rsquo;t assume</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -263,7 +257,7 @@
       <p class="prose">one more layer: ip source guard. on wired ports, a device can spoof any lan ip. an address-list of known hosts (ip + mac pairs) with accept rules placed before your phase rules means a spoofed mac gets dropped at the forward chain. it&rsquo;s the difference between &ldquo;guest can&rsquo;t reach the nas&rdquo; and &ldquo;guest can&rsquo;t <em>pretend to be</em> the nas.&rdquo;</p>
     </section>
 
-    <section class="block reveal" id="related">
+    <section class="block" id="related">
       <h2 class="label"><span class="mark"></span>related</h2>
       <div class="related">
         <a href="/guides/network-privacy.html">
@@ -289,7 +283,6 @@
       <p>&copy; 2026 zachisfine &middot; <a href="/">home</a> &middot; <a href="/guides/network-privacy.html">network privacy</a> &middot; <a href="/guides/keyword-alerting.html">keyword alerting</a></p>
     </footer>
   </main>
-  <script src="/parallax.js" defer></script>
   <script src="/site.js" defer></script>
 </body>
 </html>

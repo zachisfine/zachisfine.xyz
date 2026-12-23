@@ -1,8 +1,6 @@
 (function () {
   'use strict';
 
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   /* ---- theme toggle ---- */
   var root = document.documentElement;
   var saved = null;
@@ -16,47 +14,6 @@
       theme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       root.setAttribute('data-theme', theme);
       try { localStorage.setItem('theme', theme); } catch (e) {}
-    });
-  }
-
-  /* ---- typewriter (index hero tagline) ---- */
-  var tw = document.querySelector('.typewriter');
-  if (tw && !reduced) {
-    tw.classList.add('typewriter--caret');
-    var text = tw.textContent;
-    tw.textContent = '';
-    var i = 0;
-    var tick = function () {
-      if (i <= text.length) {
-        tw.textContent = text.slice(0, i);
-        i++;
-        setTimeout(tick, 35);
-      }
-    };
-    setTimeout(tick, 300);
-  }
-
-  /* ---- scroll reveal ---- */
-  var revealEls = document.querySelectorAll('.reveal');
-  if (revealEls.length && !reduced && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('reveal--visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add('reveal--visible'); });
-  }
-
-  /* ---- staggered card entrance on index ---- */
-  var cards = document.querySelectorAll('.cards .card');
-  if (cards.length && !reduced) {
-    cards.forEach(function (card, i) {
-      card.style.transitionDelay = (i % 8) * 40 + 'ms';
     });
   }
 

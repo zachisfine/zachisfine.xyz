@@ -23,12 +23,6 @@
     <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
     <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-5-3h10v1.5H7V4zm0 16h10v1.5H7V20zM2 11h1.5v2H2v-2zm18.5 0H22v2h-1.5v-2zM4.22 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zm12.72 12.72 1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM4.22 18.36l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM16.94 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06z"/></svg>
   </button>
-  <div class="parallax" aria-hidden="true">
-    <div class="parallax__grid"></div>
-    <div class="parallax__glow parallax__glow--a"></div>
-    <div class="parallax__glow parallax__glow--b"></div>
-    <div class="parallax__glow parallax__glow--c"></div>
-  </div>
   <main class="page">
     <a class="back" href="/">&larr; back</a>
 
@@ -56,7 +50,7 @@
       </ul>
     </nav>
 
-    <section class="block reveal" id="campaign">
+    <section class="block" id="campaign">
       <h2 class="label"><span class="mark"></span>the campaign</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -66,7 +60,7 @@
       <p class="prose">the scale matters: 500+ domains serving the same payload, registered to look plausible, each one a chance that an agent somewhere fetches it. this is a supply-chain attack on the <em>workflow</em>, not on the tool. your code isn&rsquo;t buggy; your agent&rsquo;s trust boundaries are.</p>
     </section>
 
-    <section class="block reveal" id="vector">
+    <section class="block" id="vector">
       <h2 class="label"><span class="mark"></span>the exfil vector</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -80,7 +74,7 @@
       </div>
     </section>
 
-    <section class="block reveal" id="model">
+    <section class="block" id="model">
       <h2 class="label"><span class="mark"></span>the trust model</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -90,7 +84,7 @@
       <p class="prose">this is the same model as sql injection defense: parameterize the boundary. your agent&rsquo;s tool layer is the parameterized query. content that crosses it is data. the failure mode this campaign exploits is an agent that lets data cross back out as commands &mdash; it reads untrusted text and then treats it as if the user had typed it.</p>
     </section>
 
-    <section class="block reveal" id="baseline">
+    <section class="block" id="baseline">
       <h2 class="label"><span class="mark"></span>baseline hardening</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -106,7 +100,7 @@
       <p class="prose">this baseline works even when the agent&rsquo;s permission mode is set to bypass: deny rules are the one layer that survives bypass mode, because they&rsquo;re evaluated before the mode check. ask-rules, by contrast, are auto-approved in bypass mode &mdash; which is the first trap below.</p>
     </section>
 
-    <section class="block reveal" id="bypasses">
+    <section class="block" id="bypasses">
       <h2 class="label"><span class="mark"></span>verified bypasses</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -125,7 +119,7 @@
       </div>
     </section>
 
-    <section class="block reveal" id="defense">
+    <section class="block" id="defense">
       <h2 class="label"><span class="mark"></span>defense in depth</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -145,7 +139,7 @@
       </div>
     </section>
 
-    <section class="block reveal" id="related">
+    <section class="block" id="related">
       <h2 class="label"><span class="mark"></span>related</h2>
       <div class="related">
         <a href="/guides/router-security.html">
@@ -167,7 +161,6 @@
       <p>&copy; 2026 zachisfine &middot; <a href="/">home</a> &middot; <a href="/guides/router-security.html">router security</a> &middot; <a href="/guides/network-privacy.html">network privacy</a></p>
     </footer>
   </main>
-  <script src="/parallax.js" defer></script>
   <script src="/site.js" defer></script>
 </body>
 </html>

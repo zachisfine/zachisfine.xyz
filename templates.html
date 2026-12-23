@@ -23,12 +23,6 @@
     <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
     <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-5-3h10v1.5H7V4zm0 16h10v1.5H7V20zM2 11h1.5v2H2v-2zm18.5 0H22v2h-1.5v-2zM4.22 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zm12.72 12.72 1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM4.22 18.36l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM16.94 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06z"/></svg>
   </button>
-  <div class="parallax" aria-hidden="true">
-    <div class="parallax__grid"></div>
-    <div class="parallax__glow parallax__glow--a"></div>
-    <div class="parallax__glow parallax__glow--b"></div>
-    <div class="parallax__glow parallax__glow--c"></div>
-  </div>
   <main class="page">
     <a class="back" href="/">&larr; back</a>
 
@@ -44,7 +38,7 @@
       </div>
     </header>
 
-    <section class="block reveal">
+    <section class="block">
       <h2 class="label"><span class="mark"></span>what you&rsquo;re looking at</h2>
       <div class="tldr">
         <span class="tldr__label">tl;dr</span>
@@ -53,7 +47,7 @@
       <p class="prose">discord server setup is the boring, high-friction step between &ldquo;i want to build a community&rdquo; and having a working home for it. most communities either ship a bad first draft and never fix it, or spend weeks bikeshedding channel names. these templates are the shortcut: a real structure that&rsquo;s already been thought through &mdash; mod tools where mods can reach them, staff channels hidden from members, voice channels sized for the actual use case, topics written so people know where to post. pick one, i&rsquo;ll install it, and you can spend your time on the community instead of the wiring.</p>
     </section>
 
-    <section class="block reveal">
+    <section class="block">
       <h2 class="label"><span class="mark"></span>the gallery</h2>
       <div class="carousel" role="region" aria-label="template preview">
         <div class="carousel__stage">
@@ -74,7 +68,7 @@
       </div>
     </section>
 
-    <section class="block reveal">
+    <section class="block">
       <h2 class="label"><span class="mark"></span>how deployment works</h2>
       <ol class="feature-list feature-list--numbered">
         <li>you tell me which template fits (or i suggest one from your community&rsquo;s vibe)</li>
@@ -330,7 +324,6 @@
       }
     });
   </script>
-  <script src="/parallax.js" defer></script>
   <script src="/site.js" defer></script>
 </body>
 </html>

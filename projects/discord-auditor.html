@@ -23,12 +23,6 @@
     <svg class="ico ico--moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
     <svg class="ico ico--sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-5-3h10v1.5H7V4zm0 16h10v1.5H7V20zM2 11h1.5v2H2v-2zm18.5 0H22v2h-1.5v-2zM4.22 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zm12.72 12.72 1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM4.22 18.36l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06zM16.94 5.64l1.06-1.06 1.06 1.06-1.06 1.06-1.06-1.06z"/></svg>
   </button>
-  <div class="parallax" aria-hidden="true">
-    <div class="parallax__grid"></div>
-    <div class="parallax__glow parallax__glow--a"></div>
-    <div class="parallax__glow parallax__glow--b"></div>
-    <div class="parallax__glow parallax__glow--c"></div>
-  </div>
   <main class="page">
     <a class="back" href="/">&larr; back</a>
     <header class="hero">
@@ -40,7 +34,7 @@
       </div>
     </header>
 
-    <section class="block reveal">
+    <section class="block">
       <h2 class="label"><span class="mark"></span>screenshots</h2>
       <div class="gallery gallery--single">
         <figure>
@@ -50,7 +44,7 @@
       </div>
     </section>
 
-    <section class="block reveal">
+    <section class="block">
       <h2 class="label"><span class="mark"></span>features</h2>
       <ul class="feature-list">
         <li>server permission audit with role &amp; bot mapping</li>
@@ -62,17 +56,17 @@
       </ul>
     </section>
 
-    <section class="block reveal">
+    <section class="block">
       <h2 class="label"><span class="mark"></span>intended for</h2>
       <p class="prose">server owners and admins who inherited a server with dozens of bots, or ran one long enough that they can't remember who added the giveaway bot with administrator permissions. periodic security review without hand-scanning role tables.</p>
     </section>
 
-    <section class="block reveal">
+    <section class="block">
       <h2 class="label"><span class="mark"></span>the problem it solves</h2>
       <p class="prose">discord&rsquo;s permission model is powerful but opaque: a bot with administrator can read every channel, manage roles, and ban members &mdash; yet nothing in the ui tells you who added it or why. discord-auditor maps every bot&rsquo;s effective permissions across the role hierarchy, scores each bot&rsquo;s risk based on what it can actually do, and flags the dangerous cases (administrator-level bots added by non-owner members). the express 5 backend talks to the discord api and the vue 3 spa renders the audit; everything stays local, so your server data never leaves your machine.</p>
     </section>
 
-    <section class="block reveal">
+    <section class="block">
       <h2 class="label"><span class="mark"></span>related</h2>
       <div class="related">
         <a href="/projects/server-migrator.html">
@@ -90,7 +84,6 @@
       <p>&copy; 2026 zachisfine &middot; <a href="/">home</a></p>
     </footer>
   </main>
-  <script src="/parallax.js" defer></script>
   <script src="/site.js" defer></script>
 </body>
 </html>
