@@ -1136,3 +1136,18 @@ select:focus-visible {
 .see-more a:hover {
   text-decoration: underline;
 }
+
+/* ---------- project pages: capability cards without titles ---------- */
+.capability-grid .capability__desc {
+  margin: 0;
+  position: relative;
+  padding-left: 18px;
+}
+.capability-grid .capability__desc::before {
+  content: "·";
+  position: absolute;
+  left: 2px;
+  top: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
