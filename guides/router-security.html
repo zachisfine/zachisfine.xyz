@@ -72,6 +72,96 @@
 
     <section class="block" id="model">
       <h2 class="label"><span class="mark"></span>the security model</h2>
+      <div class="tldr">
+        <span class="tldr__label">tl;dr</span>
+        <p>a security model answers four questions: what are you protecting, who can reach it, what are you assuming, and what happens when an assumption breaks. this section builds that model for a home network, then maps every threat to the layer that handles it.</p>
+      </div>
+      <p class="prose">most people&rsquo;s mental model of router security ends at &ldquo;change the admin password and enable the firewall.&rdquo; that&rsquo;s a start, not a posture &mdash; and it has no answers for the questions an attacker actually asks. a real security model names your <strong>assets</strong>, draws your <strong>trust boundaries</strong>, states your <strong>assumptions</strong> explicitly, and defines <strong>fail behavior</strong>. everything later in this guide is an implementation of that model.</p>
+
+      <h3 class="sub"><span class="num">01</span>assets &mdash; what you&rsquo;re protecting</h3>
+      <p class="prose">an asset is anything an attacker reaching it would call a win. on a home network they cluster into five buckets:</p>
+      <table class="cmp-table">
+        <thead>
+          <tr><th>asset</th><th>examples</th><th>why it matters</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>identity &amp; credentials</td>
+            <td>router admin, email/cloud/banking accounts, ssh keys, browser sessions</td>
+            <td>one stolen session beats a thousand firewalled ports</td>
+          </tr>
+          <tr>
+            <td>data at rest</td>
+            <td>nas shares, backups, photos, documents</td>
+            <td>the reason most people care about home network security at all</td>
+          </tr>
+          <tr>
+            <td>availability</td>
+            <td>internet access itself, dns resolution, vpn reachability</td>
+            <td>a router that silently drops your traffic is an outage you&rsquo;ll chase for hours</td>
+          </tr>
+          <tr>
+            <td>control plane</td>
+            <td>router management interfaces, dns config, firewall rules</td>
+            <td>whoever controls the choke point controls every device behind it</td>
+          </tr>
+          <tr>
+            <td>device integrity</td>
+            <td>firmware, config backups, the router&rsquo;s own storage</td>
+            <td>a rooted router is a permanent man-in-the-middle on your lan</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub"><span class="num">02</span>trust boundaries &mdash; where packets cross</h3>
+      <p class="prose">a trust boundary is a line where traffic moves from &ldquo;we know and trust this&rdquo; to &ldquo;we don&rsquo;t.&rdquo; a home network has four, and the router sits on all of them:</p>
+      <ul class="feature-list">
+        <li><strong>internet &rarr; wan</strong> &mdash; untrusted by default. every inbound connection is an unauthenticated stranger. the default-deny inbound policy is the boundary</li>
+        <li><strong>lan &rarr; lan</strong> &mdash; zones are trust boundaries inside your own house. a guest laptop is not trusted to reach your nas just because it&rsquo;s on your network. forward-chain zone rules are this boundary</li>
+        <li><strong>client &rarr; resolver</strong> &mdash; dns is the trust pivot: whoever answers names decides where traffic goes. forcing all queries through your resolver makes that decision yours</li>
+        <li><strong>lan &rarr; internet</strong> &mdash; egress is the boundary that catches compromised devices phoning home. an allowlist turns &ldquo;anything outbound is fine&rdquo; into &ldquo;only what we decided&rdquo;</li>
+      </ul>
+      <p class="prose">the rule of thumb: every boundary needs an enforcement point <em>and</em> a counter. a boundary you can&rsquo;t observe is a boundary you can&rsquo;t trust.</p>
+
+      <h3 class="sub"><span class="num">03</span>assumptions &mdash; what the model takes on faith</h3>
+      <p class="prose">every security model is a list of assumptions with failure modes. write yours down; the ones you never wrote are the ones that bite:</p>
+      <ul class="feature-list">
+        <li><strong>the router itself is trusted</strong> &mdash; if the router is compromised, every control behind it fails. that&rsquo;s why service lockdown and firmware hygiene are first-class, not optional</li>
+        <li><strong>wan is untrusted</strong> &mdash; scanners, botnets, and opportunistic probes are constant background noise, not occasional events. the model assumes they&rsquo;re always knocking</li>
+        <li><strong>lan clients are mixed-trust</strong> &mdash; the guest laptop <em>will</em> visit a malicious site; the iot device <em>will</em> have an unpatched vuln. the model assumes at least one device is compromised at all times, and asks what the blast radius is</li>
+        <li><strong>dns is the pivot</strong> &mdash; if a client can resolve names anywhere, your egress policy is advisory. the model assumes enforcement requires controlling the resolver</li>
+        <li><strong>config is durable</strong> &mdash; a rule that survives reboots and firmware upgrades is a rule; one that silently reverts is a lie. backup and version-control your config</li>
+      </ul>
+
+      <h3 class="sub"><span class="num">04</span>threat coverage &mdash; which layer catches what</h3>
+      <p class="prose">a threat model is only useful if every threat maps to a control. here&rsquo;s the map for this guide&rsquo;s model:</p>
+      <table class="cmp-table">
+        <thead>
+          <tr><th>threat</th><th>example</th><th>caught by</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>inbound scanning / exploitation</td><td>shodan-style probing, routeros vuln scans</td><td>default-deny wan, scan guards, service lockdown</td></tr>
+          <tr><td>lateral movement</td><td>compromised iot pivoting to your nas</td><td>zone isolation, cross-zone drop</td></tr>
+          <tr><td>data exfiltration</td><td>malware streaming captured files to a c2 host</td><td>egress allowlists (default-deny outbound)</td></tr>
+          <tr><td>dns hijack / bypass</td><td>hardcoded 8.8.8.8, DoH to an unlisted resolver</td><td>forced resolver, port-53 drop, resolver address-lists</td></tr>
+          <tr><td>impersonation / spoofing</td><td>device claiming a trusted lan ip or mac</td><td>ip source guard (known host list)</td></tr>
+          <tr><td>resource starvation</td><td>one device saturating the link, syn-flood</td><td>pcq fair-share, connection-limit guards</td></tr>
+          <tr><td>management takeover</td><td>attacker on wifi trying winbox/api</td><td>service address restrictions, no wan management</td></tr>
+          <tr><td>config regression</td><td>firmware upgrade re-enabling a service</td><td>verification loop, config backups</td></tr>
+        </tbody>
+      </table>
+      <p class="prose">what the router <em>can&rsquo;t</em> catch matters as much as what it can: endpoint compromise on a trusted-wired device, encrypted traffic that your egress policy allows (a compromised device talking https to attacker infrastructure is indistinguishable from legitimate https), and physical access. the router narrows the blast radius; it doesn&rsquo;t remove it. that&rsquo;s why this guide&rsquo;s companion pieces &mdash; <a href="/guides/network-privacy.html">network privacy</a> and <a href="/guides/agent-hooks.html">agent hooks</a> &mdash; exist on the endpoint side.</p>
+
+      <h3 class="sub"><span class="num">05</span>design principles</h3>
+      <ul class="feature-list">
+        <li><strong>default-deny everywhere</strong> &mdash; inbound on wan, cross-zone on lan, egress on guest and wifi. every allow is a deliberate exception, not an accident of the default</li>
+        <li><strong>least privilege per zone</strong> &mdash; a zone gets the minimum reach it needs to function; guest gets internet and nothing else, wifi gets internet plus trusted services, wired gets your workflow</li>
+        <li><strong>assume compromise</strong> &mdash; build for the day one device is owned: the blast radius should be &ldquo;that device,&rdquo; not &ldquo;the network.&rdquo; this is what zones, egress allowlists, and source guard buy you</li>
+        <li><strong>verify, don&rsquo;t assume</strong> &mdash; every rule is a hypothesis until a counter proves it fires. a rule that looks right but matches nothing is worse than no rule: it&rsquo;s false confidence</li>
+        <li><strong>fail closed, log loudly</strong> &mdash; when policy is ambiguous, drop and log. a silent drop is invisible; a logged drop is a finding</li>
+        <li><strong>every exception is a decision</strong> &mdash; each allowlist entry, carve-out, and zone exception gets a comment and a reason. the config is the document of your decisions</li>
+      </ul>
+
       <figure class="diagram" role="img" aria-label="network topology diagram: wan to router with default-deny inbound, then three lan zones with dns enforcement and egress allowlists">
         <svg viewBox="0 0 920 560" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -106,13 +196,13 @@
           <text x="710" y="112" text-anchor="middle" fill="var(--text)" font-size="12">full access &middot; mgmt ports reachable</text>
           <text x="710" y="132" text-anchor="middle" fill="var(--text)" font-size="12">uncapped egress</text>
 
-          <rect x="520" y="200" width="380" height="130" rx="8" fill="var(--panel)" stroke="var(--blue)" stroke-width="1.5"/>
+          <rect x="520" y="200" width="380" height="130" rx="8" fill="var(--panel)" stroke="var(--accent-hover)" stroke-width="1.5"/>
           <text x="710" y="228" text-anchor="middle" fill="var(--heading)" font-size="14" font-weight="600">wifi</text>
           <text x="710" y="252" text-anchor="middle" fill="var(--muted)" font-size="12">laptops, phones</text>
           <text x="710" y="272" text-anchor="middle" fill="var(--text)" font-size="12">internet + trusted services</text>
           <text x="710" y="292" text-anchor="middle" fill="var(--text)" font-size="12">no mgmt ports &middot; pcq fair-share</text>
 
-          <rect x="520" y="360" width="380" height="130" rx="8" fill="var(--panel)" stroke="var(--warn-border)" stroke-width="1.5"/>
+          <rect x="520" y="360" width="380" height="130" rx="8" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.5"/>
           <text x="710" y="388" text-anchor="middle" fill="var(--heading)" font-size="14" font-weight="600">guest</text>
           <text x="710" y="412" text-anchor="middle" fill="var(--muted)" font-size="12">visitors, iot</text>
           <text x="710" y="432" text-anchor="middle" fill="var(--text)" font-size="12">internet-only (80/443) &middot; client-isolated</text>
@@ -120,14 +210,14 @@
 
           <!-- router -> zones -->
           <line x1="430" y1="230" x2="518" y2="105" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow)"/>
-          <line x1="430" y1="265" x2="518" y2="265" stroke="var(--blue)" stroke-width="1.5" marker-end="url(#arrow)"/>
-          <line x1="430" y1="300" x2="518" y2="425" stroke="var(--warn-border)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <line x1="430" y1="265" x2="518" y2="265" stroke="var(--accent-hover)" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <line x1="430" y1="300" x2="518" y2="425" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#arrow)"/>
 
           <!-- zone isolation (cross-zone drop) -->
-          <line x1="710" y1="172" x2="710" y2="198" stroke="var(--err)" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <line x1="710" y1="332" x2="710" y2="358" stroke="var(--err)" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="745" y="189" fill="var(--err)" font-size="11">cross-zone drop</text>
-          <text x="745" y="349" fill="var(--err)" font-size="11">cross-zone drop</text>
+          <line x1="710" y1="172" x2="710" y2="198" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="710" y1="332" x2="710" y2="358" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="745" y="189" fill="var(--green)" font-size="11">cross-zone drop</text>
+          <text x="745" y="349" fill="var(--green)" font-size="11">cross-zone drop</text>
 
           <!-- dns resolver -->
           <rect x="20" y="430" width="150" height="80" rx="8" fill="var(--panel)" stroke="var(--border)" stroke-width="1.5"/>
@@ -141,12 +231,7 @@
         </svg>
         <figcaption>every packet crosses this choke point: inbound default-deny, forced dns, and per-zone egress policy.</figcaption>
       </figure>
-      <div class="tldr">
-        <span class="tldr__label">tl;dr</span>
-        <p>a home router is the one device every packet on your network traverses. treat it as a filter platform: default-deny inbound on wan, zone-isolated lan, dns you control, egress you allowlist, and counters that prove every rule actually fires.</p>
-      </div>
-      <p class="prose">most people&rsquo;s mental model of router security ends at &ldquo;change the admin password and enable the firewall.&rdquo; that&rsquo;s a start, not a posture. the router is your only choke point: it sees every connection between your lan and the internet, so it&rsquo;s where you enforce dns, segment zones, block scanners, and catch the one device that does something it shouldn&rsquo;t. mikrotik&rsquo;s routeros is a full firewall platform &mdash; the same rule engine that runs enterprise edge routers ships on a $60 home box &mdash; which means the hardening work below is the same work a corporate netop does, minus the compliance paperwork.</p>
-      <p class="prose">the layout below assumes a typical home topology: one wan link, three lan zones (trusted wired, trusted wifi, guest), and a local resolver. every section is independently applicable &mdash; skip what you don&rsquo;t need, but don&rsquo;t skip verification.</p>
+      <p class="prose">the router is the one device every packet on your network traverses, and routeros is a full firewall platform &mdash; the same rule engine that runs enterprise edge routers ships on a $60 home box &mdash; which means the hardening work below is the same work a corporate netop does, minus the compliance paperwork. the layout implements the model above: one wan link, three lan zones (trusted wired, trusted wifi, guest), and a local resolver. every section is independently applicable &mdash; skip what you don&rsquo;t need, but don&rsquo;t skip verification.</p>
     </section>
 
     <section class="block" id="services">
