@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Streaming Guide — Privacy, Safety & Tools for Streamers</title>
+<meta name="description" content="A practical privacy and safety guide for streamers: identity separation, IP/network hygiene, chat safety, IRL streaming, alt-account detection, chat bots, donation options, anti-theft settings, and platform-specific settings — in plain language.">
+<meta name="keywords" content="streamer privacy, streaming safety, doxxing prevention, Kick streaming guide, Twitch privacy, IRL streaming safety, chat moderation bots, streamer anonymity, online safety for streamers">
+<meta name="robots" content="index, follow">
+<meta name="author" content="zachisfine.xyz">
+<link rel="canonical" href="https://zachisfine.xyz/guides/streaming-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Streaming Guide — Privacy, Safety & Tools for Streamers">
+<meta property="og:description" content="Practical privacy and safety guidance for streamers: identity separation, IP hygiene, chat safety, IRL streaming, chat bots, donations, anti-theft — in plain language.">
+<meta property="og:url" content="https://zachisfine.xyz/guides/streaming-guide.html">
+<meta property="og:site_name" content="zachisfine.xyz">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Streaming Guide — Privacy, Safety & Tools for Streamers">
+<meta name="twitter:description" content="Practical privacy and safety guidance for streamers: identity separation, IP hygiene, chat safety, IRL streaming, chat bots, donations, anti-theft.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Streaming Guide — Privacy, Safety & Tools for Streamers",
+  "description": "A practical privacy and safety guide for streamers covering identity separation, IP/network hygiene, chat safety, IRL streaming, chat bots, donation options, and anti-theft settings.",
+  "url": "https://zachisfine.xyz/guides/streaming-guide.html",
+  "author": { "@type": "Organization", "name": "zachisfine.xyz" },
+  "publisher": { "@type": "Organization", "name": "zachisfine.xyz" },
+  "inLanguage": "en",
+  "about": ["streaming privacy", "online safety", "chat moderation", "content creator security"]
+}
+</script>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #161a23;
+    --panel2: #1c2130;
+    --text: #e6e8ee;
+    --muted: #9aa3b2;
+    --accent: #53fc18;
+    --link: #7dd3fc;
+    --border: #2a3142;
+    --danger: #f87171;
+    --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
+  header { text-align: center; margin-bottom: 8px; }
+  h1 { font-size: 1.9rem; margin: 0 0 6px; }
+  .subtitle { color: var(--muted); font-size: 0.95rem; margin: 0 auto; max-width: 640px; }
+  .disclaimer {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--warn);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 24px 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .disclaimer strong { color: var(--warn); }
+  nav.toc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 24px 0;
+  }
+  nav.toc h2 { margin: 0 0 8px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  nav.toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+  nav.toc li { margin: 3px 0; break-inside: avoid; }
+  nav.toc a { color: var(--link); text-decoration: none; font-size: 0.9rem; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  section { margin: 32px 0; }
+  h2 {
+    font-size: 1.3rem;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 6px;
+    margin: 0 0 12px;
+  }
+  h3 { font-size: 1.05rem; margin: 18px 0 6px; color: var(--accent); }
+  p { margin: 8px 0; }
+  ul { margin: 8px 0; padding-left: 22px; }
+  li { margin: 5px 0; }
+  a { color: var(--link); }
+  code {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+  .callout {
+    background: var(--panel2);
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.95rem;
+  }
+  .callout.danger { border-left-color: var(--danger); }
+  .callout.warn { border-left-color: var(--warn); }
+  .callout strong { color: var(--accent); }
+  .callout.danger strong { color: var(--danger); }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 8px 10px; border: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--panel2); color: var(--accent); font-weight: 600; }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  .verify {
+    display: inline-block;
+    background: var(--warn);
+    color: #1a1a1a;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; margin: 6px 0; }
+  .checklist li::before { content: "☐  "; color: var(--accent); font-weight: bold; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 40px; border-top: 1px solid var(--border); padding-top: 16px; }
+  @media (max-width: 640px) { nav.toc ol { columns: 1; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Streaming Guide — Privacy, Safety &amp; Tools for Streamers</h1>
+  <p class="subtitle">How to protect your privacy and safety when you stream online.
+    No tech jargon — just practical steps that keep your real life separate from your streaming life.</p>
+</header>
+
+<div class="disclaimer">
+  <strong>Before you read:</strong> this is general safety advice, not legal advice. Laws are different
+  everywhere, so check with a local support organization for your area. Platform settings change often —
+  double-check the current rules on the app or site before relying on specific paths.
+</div>
+
+<nav class="toc">
+  <h2>What's inside</h2>
+  <ol>
+    <li><a href="#what-they-see">What people can see about you</a></li>
+    <li><a href="#separate">Keep your lives separate</a></li>
+    <li><a href="#name">Your name and accounts</a></li>
+    <li><a href="#internet">Your internet and location</a></li>
+    <li><a href="#chat">What you say in chat</a></li>
+    <li><a href="#chat-tricks">Chat manipulation tricks</a></li>
+    <li><a href="#irl-safety">IRL streaming safety</a></li>
+    <li><a href="#alts">Having more than one account</a></li>
+    <li><a href="#bots">Chat bot comparison</a></li>
+    <li><a href="#tools">Apps and tools you use</a></li>
+    <li><a href="#discord">Discord tips</a></li>
+    <li><a href="#sites">Which sites know what</a></li>
+    <li><a href="#quick">Quick checklist</a></li>
+    <li><a href="#settings">Where to click (step-by-step)</a></li>
+    <li><a href="#limits">What this can't do</a></li>
+    <li><a href="#resources">Resources</a></li>
+  </ol>
+</nav>
+
+<!-- ============ PART 1: THE MAIN GUIDE ============ -->
+
+<section id="what-they-see">
+  <h2>1. What people can see about you</h2>
+  <p>First, understand who can see what. This helps you know what to protect.</p>
+  <table>
+    <tr><th>Information</th><th>Who can see it</th><th>How long it stays</th></tr>
+    <tr><td>Your email</td><td>The platform holds it; moderators generally cannot see it (based on mod experience — verify current platform behavior)</td><td>Forever (account lifetime)</td></tr>
+    <tr><td>Your internet address (IP)</td><td>Dashboard tools can log it; moderators generally cannot see it (based on mod experience — verify current platform behavior)</td><td>Varies; often logged with time</td></tr>
+    <tr><td>Everything you type in chat</td><td>Mods and dashboard tools</td><td>Assume forever — screenshots never expire</td></tr>
+    <tr><td>Your linked Discord + Kick accounts</td><td>Whoever runs the dashboard</td><td>As long as the link exists</td></tr>
+    <tr><td>"You might be an alt account" scores</td><td>Dashboard operators</td><td>Forever</td></tr>
+    <tr><td>Webhook links (see section 10)</td><td>Anyone with access</td><td>Until you change them</td></tr>
+  </table>
+  <p>The real danger is <strong>putting the pieces together</strong>. One piece of information is harmless.
+  But your name + your address + your accounts + your schedule = someone can find you in real life.</p>
+</section>
+
+<section id="separate">
+  <h2>2. Keep your lives separate</h2>
+  <p>The single most important thing: <strong>keep your streaming life and personal life apart</strong>,
+  so that if one gets exposed, the rest stays safe.</p>
+  <table>
+    <tr><th>Part of your life</th><th>Use it for</th><th>Never mix with</th></tr>
+    <tr><td>Personal life</td><td>Family, friends, official documents</td><td>Streaming, viewers, sponsors</td></tr>
+    <tr><td>Streaming life</td><td>Viewers, platforms, sponsors</td><td>Your real name or personal life</td></tr>
+    <tr><td>Money</td><td>Bank, payments</td><td>Streaming life if you can avoid it</td></tr>
+    <tr><td>Getting in touch</td><td>Phone, email, messaging</td><td>Anything tied to your real identity</td></tr>
+  </table>
+  <p>Every bridge between these areas is a way someone could find you. The goal:
+  if one thing leaks, it doesn't expose your real name, home, or personal accounts.</p>
+</section>
+
+<section id="name">
+  <h2>3. Your name and accounts</h2>
+  <h3>Email</h3>
+  <ul>
+    <li>Use an email just for streaming — not your job email, not your personal main one.
+      Moderators generally can't see your email, but the platform holds it, so keep it separate anyway.</li>
+    <li>A private email service (like <a href="https://proton.me">Proton</a>) is the best choice.</li>
+  </ul>
+  <h3>Phone number</h3>
+  <ul>
+    <li>If you need to verify by phone, use a number not connected to your bank, job, or government ID.</li>
+    <li><strong>Anonymous / free / cheap number providers</strong> (verify current features and pricing — these change often):</li>
+    <ul>
+      <li><strong>TextNow</strong> (<a href="https://www.textnow.com">textnow.com</a>) — free US/Canada number, ad-supported; may be weak for anonymity since numbers can be recycled</li>
+      <li><strong>Google Voice</strong> (<a href="https://voice.google.com">voice.google.com</a>) — free, but typically requires an existing number to set up</li>
+      <li><strong>Talkatone</strong> (<a href="https://talkatone.com">talkatone.com</a>) — app-based US numbers</li>
+      <li><strong>Burner</strong> (<a href="https://burnerapp.com">burnerapp.com</a>) — paid disposable numbers; check if auto-expiring</li>
+      <li><strong>Hushed</strong> (<a href="https://hushed.com">hushed.com</a>) — paid, multi-number service</li>
+      <li><strong>2ndLine</strong> (<a href="https://2ndlineapp.com">2ndlineapp.com</a>) — second number service</li>
+      <li><strong>Alternative:</strong> a prepaid data-only SIM in an old phone — generally not registered to your identity</li>
+    </ul>
+    <li><strong>Caveat:</strong> free VoIP numbers may be blocked by some platforms' signup verification,
+      and numbers can be recycled — a recycled number might arrive with someone else's account links attached.</li>
+  </ul>
+  <h3>Your username</h3>
+  <ul>
+    <li>Pick one name and use it everywhere (Kick, Discord, anywhere else) — but it shouldn't be your real name or job name.</li>
+    <li>If all your accounts use the same name, one leak connects them all.</li>
+    <li>Watch out: if your streaming name shows up in public code or documents, it may get tied to your real email.</li>
+  </ul>
+  <h3>Your devices</h3>
+  <ul>
+    <li>Don't stream from the device you use for your job.</li>
+    <li>Use a separate browser profile (a clean, separate space in your browser) for streaming.</li>
+  </ul>
+</section>
+
+<section id="internet">
+  <h2>4. Your internet and location</h2>
+  <ul>
+    <li>When you're online, your internet provider gives you an address (called an IP). Dashboard tools
+      may log it from the platform's event stream. If you're at home, assume your home IP could be
+      known to whoever runs your dashboard.</li>
+    <li><strong>Traveling?</strong> Using one VPN from home may look strange to account-detection tools
+      ("same person, different country"). It's not necessarily a ban, but it may get flagged.</li>
+    <li><strong>Never reveal your internet address in chat</strong> — don't share links to your own server,
+      don't use peer-to-peer voice apps (they may show your address directly), don't use file-sharing
+      sites that log IPs.</li>
+    <li>Platform voice (like Discord calls) routes through the platform's servers — that's the platform's
+      visibility, not a leak to viewers.</li>
+  </ul>
+</section>
+
+<section id="chat">
+  <h2>5. What you say in chat</h2>
+  <ul>
+    <li><strong>Assume everything you type is saved.</strong> Don't send anything you wouldn't want read back
+      to you with your name and the time attached.</li>
+    <li>Don't share personal details — your address, full name, job location, or a schedule that reveals where you are.</li>
+    <li><strong>Don't "fix problems" in chat.</strong> Pasting error messages, settings, or computer details
+      may reveal things about you.</li>
+    <li>Don't read personal things on stream — order confirmations, delivery addresses, calendar or bank alerts.</li>
+    <li><strong>Stream setup:</strong> turn off notifications, use a clean browser, don't show your desktop,
+      check your camera background for mail or documents.</li>
+  </ul>
+</section>
+
+<section id="chat-tricks">
+  <h2>6. Chat manipulation tricks to watch for</h2>
+  <p>These days, streamers routinely link all their "persona" socials together through aggregator sites
+  like <a href="https://guns.lol">guns.lol</a>, <a href="https://linktr.ee">Linktree</a>, Beacon, or
+  Carrd — so viewers finding your Discord or socials from a link-in-bio page is <em>expected</em>, not a
+  manipulation trick. What matters is <em>which</em> accounts those links point to: keep the aggregator
+  pointed at your streaming persona accounts only, never personal ones.</p>
+  <p>Actual manipulation patterns to watch for:</p>
+  <ul>
+    <li><strong>"What's your real name?" / "Where are you from?"</strong> — deflection: redirect to your stream
+      name and general area only. Never give exact location.</li>
+    <li><strong>"Send me a picture / DM me"</strong> — don't move to DMs for verification; use platform-native
+      channels only.</li>
+    <li><strong>"Read this address out loud"</strong> — delivery confirmation, order number, or "just confirm
+      where you are" — never read personal info on stream.</li>
+    <li><strong>"What's your email? / Can you email me?"</strong> — use a dedicated streaming email, never personal.</li>
+    <li><strong>Flattery / urgency / authority</strong> — "I'm your biggest fan, tell me where you are" or
+      "I'm from [platform], verify your account" — verify through official channels only.</li>
+    <li><strong>Doxxing bait</strong> — someone posts your supposed address/phone in chat to provoke a reaction;
+      don't confirm or deny, report and move on.</li>
+    <li><strong>Screen-share traps</strong> — "show me your desktop so I can help" — never screen-share personal
+      content; use a clean streaming workspace.</li>
+  </ul>
+  <div class="callout warn"><strong>Rule:</strong> if a chat request would make you uncomfortable, the answer is no.
+    You don't owe viewers explanations.</div>
+</section>
+
+<section id="irl-safety">
+  <h2>7. IRL streaming safety</h2>
+  <p>Going live in public introduces physical-world risks. Protect yourself:</p>
+  <h3>Camera-avoid list</h3>
+  <ul>
+    <li><strong>House numbers / street signs</strong> — pan away before entering residential areas.</li>
+    <li><strong>Car license plates</strong> — blur or angle away; plates may be traceable to registration.</li>
+    <li><strong>Delivery addresses / order confirmations</strong> — never show screens with personal info.</li>
+    <li><strong>Bank cards / IDs</strong> — full numbers and names visible on camera.</li>
+    <li><strong>Job-site interiors</strong> — if you stream from a job location, avoid showing badges or internal screens.</li>
+    <li><strong>Children / minors</strong> — don't stream other people's children without consent.</li>
+    <li><strong>Other people's homes</strong> — don't enter private spaces without permission; backgrounds can reveal addresses.</li>
+  </ul>
+  <h3>Audio-avoid / mute list</h3>
+  <ul>
+    <li><strong>Phone calls and notifications</strong> — mute your phone; caller ID and ringtone names may reveal contacts and locations.</li>
+    <li><strong>Doorbell / smart-home voices</strong> — voice assistants announcing "package for [name]" or doorbell cams may broadcast your address.</li>
+    <li><strong>TV / radio in the background</strong> — personal content, or news that may reveal your area.</li>
+    <li><strong>Roommates / family talking</strong> — conversations naming people, addresses, or schedules.</li>
+    <li><strong>Address spoken aloud</strong> — when ordering food or talking to delivery drivers on stream, mute yourself or move away.</li>
+    <li><strong>Neighbors</strong> — thin walls; a neighbor's address conversation through a window may pinpoint you.</li>
+  </ul>
+  <h3>Stream delay</h3>
+  <ul>
+    <li><strong>Enable stream delay</strong> (OBS: Settings → Stream → Stream Delay; Meld: similar setting).</li>
+    <li><strong>Recommended: 30–120 seconds</strong> — gives you time to cut the stream if something sensitive
+      appears (address, phone ringing, unexpected visitors).</li>
+    <li><strong>Use a delay keybind</strong> to instantly black out the stream if needed.</li>
+  </ul>
+  <h3>SRT (Secure Reliable Transport)</h3>
+  <ul>
+    <li><strong>SRT encrypts your stream</strong> in transit — helps prevent interception on public networks.</li>
+    <li><strong>SRT can reduce bandwidth</strong> compared to raw RTMP, which may help conserve mobile data
+      for IRL streaming (actual savings depend on your settings and network conditions).</li>
+    <li>OBS supports SRT natively — set Settings → Stream → Service to <strong>Custom</strong> and enter an
+      <code>srt://</code> URL (verify the exact path in your OBS version's docs).</li>
+    <li>Meld Studio's SRT support is unconfirmed — check its docs before relying on it.</li>
+    <li>Enable SRT when streaming from mobile hotspots or public Wi-Fi.</li>
+  </ul>
+  <h3>Relay providers and IRLToolkit</h3>
+  <ul>
+    <li><strong>IRLToolkit</strong> (<a href="https://irltoolkit.com">irltoolkit.com</a>) — relay infrastructure for IRL streamers; handles
+      backup connections, latency balancing, and failover across multiple streaming paths.</li>
+    <li><strong>Other relay providers:</strong> <a href="https://restream.io">Restream</a> (multi-platform relay),
+      <a href="https://prism.live">Prism</a> (relay + automation), or self-hosted SRT relays for full control.</li>
+    <li><strong>Why relays matter for IRL:</strong> if your primary connection drops mid-stream, a relay
+      may keep the stream alive while you reconnect — reducing dead air and location exposure.</li>
+  </ul>
+</section>
+
+<section id="alts">
+  <h2>8. Having more than one account</h2>
+  <ul>
+    <li>Tools may connect accounts by <strong>how you type</strong> — your words, timing, typos, and habits.
+      Changing your username may not be enough; your style could be what gives you away.</li>
+    <li>If you have a second account: don't use it to talk about your main one, and don't post in ways
+      that connect them (same phrases, same timing).</li>
+    <li>Think of it like using different email addresses for different jobs — patterns connect them.</li>
+  </ul>
+</section>
+
+<section id="bots">
+  <h2>9. Chat bot comparison</h2>
+  <p>Most of these bots have widgets (overlays, alert boxes, leaderboards) you can embed in your stream
+  via OBS browser sources. <strong>Verify current features and pricing on each bot's site — these change often.</strong></p>
+  <table>
+    <tr><th>Bot</th><th>Platform</th><th>Key features</th><th>Cost</th></tr>
+    <tr><td><a href="https://kickbot.com">KickBot</a></td><td>Kick</td><td>Commands, moderation, alerts; supports regex filters and Stripe tip integration</td><td>Free / paid tiers</td></tr>
+    <tr><td><a href="https://botrix.live">BotRix</a></td><td>Kick</td><td>Commands, moderation, timers, song requests; filters can delete messages, post warnings, or issue timeouts</td><td>Free / premium tiers</td></tr>
+    <tr><td>Kicklet</td><td>Kick</td><td>Commands, moderation, loyalty, polls, song requests, giveaways (<a href="https://kicklet.app">kicklet.app</a>)</td><td>Free / paid tiers</td></tr>
+    <tr><td>KickPulseBot</td><td>Kick</td><td>Full toolkit: widgets, chatbot, points economy, stream stats (<a href="https://kickpulsebot.com">kickpulsebot.com</a>)</td><td>Free / paid</td></tr>
+    <tr><td><a href="https://kick.cx">Kick.CX</a></td><td>Kick</td><td>Community engagement, events, leaderboards; reportedly good flood management (verify current features)</td><td>Free / paid</td></tr>
+    <tr><td><a href="https://streamelements.com">StreamElements</a></td><td>Kick, Twitch, YouTube</td><td>Commands, moderation, overlays, alerts, loyalty, polls, bots (verify current features)</td><td>Free / paid tiers</td></tr>
+    <tr><td><a href="https://nightbot.tv">Nightbot</a></td><td>Twitch, YouTube, SOOP (no Kick)</td><td>Commands, moderation, timers, links, quotes</td><td>Free</td></tr>
+    <tr><td><a href="https://moo.bot">Moobot</a></td><td>Twitch</td><td>Commands, moderation, timers, song requests, loyalty</td><td>Free / Moobot Plus (paid)</td></tr>
+    <tr><td><a href="https://phantombot.dev">PhantomBot</a></td><td>Twitch, YouTube</td><td>Self-hosted; commands, moderation, mini-games, song requests</td><td>Free (self-hosted)</td></tr>
+    <tr><td><a href="https://docs.sery.bot">Sery Bot</a></td><td>Twitch</td><td>Commands, moderation, timers, song requests</td><td>Free</td></tr>
+  </table>
+  <p><strong>Selection tips:</strong> for Kick, start with <a href="https://kickbot.com">KickBot</a> for core commands and
+  filtering, add BotRix for timeout enforcement, and Kick.CX if you need flood management. For Twitch,
+  <a href="https://streamelements.com">StreamElements</a> or <a href="https://nightbot.tv">Nightbot</a> are the
+  most popular; <a href="https://phantombot.dev">PhantomBot</a> if you want self-hosted control. Note: Nightbot
+  does not support Kick. Most bots offer widgets for overlays. Avoid running multiple
+  bots with overlapping moderation — they can conflict and spam chat.</p>
+
+  <h3>What to filter out (and which bot to use)</h3>
+  <p>Chat filters catch spam, links, personal-info requests, and harassment before they hit your stream.
+  Different bots handle deletion differently — choose based on what you need. <strong>Verify current
+  deletion behavior on each bot's site — features change.</strong></p>
+  <table>
+    <tr><th>Bot</th><th>Filter type</th><th>Deletes message?</th><th>Best for</th></tr>
+    <tr><td><strong>KickBot</strong></td><td>Words + <strong>regular expressions</strong></td><td>Deletes only — no bans/timeouts (per its docs)</td><td>Precise filtering — regex lets you match patterns (phone numbers, links, repeated phrases)</td></tr>
+    <tr><td><strong>BotRix</strong></td><td>Words + phrases</td><td>Delete, warn, or timeout — configurable per filter</td><td>Good for escalating penalties on repeat offenders</td></tr>
+    <tr><td><strong>Kicklet</strong></td><td>Words + links</td><td>Reportedly deletes + timeouts (verify)</td><td>Link filtering and basic word lists</td></tr>
+    <tr><td><strong>Kick.CX</strong></td><td>Words + patterns</td><td>Configurable penalty per filter (verify timeout specifics)</td><td>Community-specific filters, event triggers, and flood management</td></tr>
+    <tr><td><strong>StreamElements</strong></td><td>Words + links + regex</td><td>Reportedly deletes + timeouts (verify)</td><td>Cross-platform (Kick, Twitch, YouTube); good for link and phrase filtering</td></tr>
+    <tr><td><strong>Nightbot</strong></td><td>Words + links</td><td>Reportedly deletes + timeouts (verify)</td><td>Twitch, YouTube, SOOP only — not Kick</td></tr>
+    <tr><td><strong>Moobot</strong></td><td>Words + phrases</td><td>Reportedly deletes + timeouts (verify)</td><td>Twitch-focused; phrase and link filtering</td></tr>
+    <tr><td><strong>PhantomBot</strong></td><td>Words + regex + custom</td><td>Reportedly deletes + timeouts (verify)</td><td>Self-hosted (Twitch, YouTube); most configurable but requires setup</td></tr>
+  </table>
+  <p><strong>Recommendation:</strong> for Kick, use <strong>KickBot</strong> for regex-based filtering
+  (the most precise option). For Twitch, <strong>StreamElements</strong> or <strong>Nightbot</strong>
+  are solid choices; <strong>PhantomBot</strong> if you want self-hosted control. Use <strong>BotRix</strong>
+  for configurable penalties (delete/warn/timeout) on Kick. Verify current deletion behavior before relying on any of these.</p>
+
+  <h3>Common filter patterns (regex examples for KickBot)</h3>
+  <ul>
+    <li><strong>Links:</strong> <code>https?://\S+</code> — catches all URLs (use with caution — some
+      legitimate links may be blocked; whitelist your own domains)</li>
+    <li><strong>Phone numbers:</strong> <code>\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b</code> — US format;
+      adjust for your region</li>
+    <li><strong>Repeated characters:</strong> <code>(\w)\1{5,}</code> — catches "aaaaaaa" spam</li>
+    <li><strong>Caps spam:</strong> <code>[A-Z]{10,}</code> — catches ALL-CAPS messages over 10 chars</li>
+    <li><strong>Specific phrases:</strong> add your stream name + "where are you" or "what's your
+      address" as blocked phrases</li>
+  </ul>
+  <div class="callout danger"><strong>Do NOT add your real information to banned phrases.</strong>
+    If you block your real name, address, or phone number, the bot will mask or delete messages
+    containing them — which verifies to a doxxer in chat that they were correct. Everyone else
+    sees the masked message and can infer the blocked content was real. Instead, block generic
+    patterns (phone number regex, URL regex) but never your actual personal details.</div>
+
+  <h3>Recommended chat mode settings per platform (grouped, lightest → strictest)</h3>
+  <table>
+    <tr><th>Platform</th><th>Mode (escalating)</th><th>Setting</th><th>Why</th></tr>
+    <tr><td rowspan="3"><strong>Kick</strong></td><td>1. Follower-only (lightest)</td><td>Chat → Moderation → Follower-only</td><td>Only followers can chat; good baseline for smaller streams</td></tr>
+    <tr><td>2. Slow mode</td><td>Chat → Moderation → Slow mode (30s)</td><td>Limits message frequency; slows down spam waves</td></tr>
+    <tr><td>3. Sub-only (strictest)</td><td>Chat → Moderation → Sub-only mode</td><td>Only subscribed users can chat; best during raids or high-traffic streams</td></tr>
+    <tr><td rowspan="3"><strong>Twitch</strong></td><td>1. Follower-only (lightest)</td><td>Creator Dashboard → Moderation → Follower-only</td><td>Only followers can chat</td></tr>
+    <tr><td>2. Slow mode</td><td>Creator Dashboard → Moderation → Slow mode</td><td>Configurable delay between messages (1-120s)</td></tr>
+    <tr><td>3. Sub-only (strictest)</td><td>Creator Dashboard → Moderation → Sub-only</td><td>Only subscribers can chat</td></tr>
+    <tr><td><strong>YouTube</strong></td><td>Hold for review (strictest comment moderation)</td><td>YouTube Studio → Community → Hold potentially inappropriate comments for review</td><td>Manual approval before comments go live; strongest filter but highest effort</td></tr>
+  </table>
+  <p><strong>Recommendation:</strong> for Kick and Twitch, run <strong>slow mode (30s)</strong> as your
+  baseline and escalate to <strong>sub-only</strong> during raids or high-traffic streams. For YouTube,
+  use <strong>hold for review</strong> if you can moderate manually.</p>
+</section>
+
+<section id="tools">
+  <h2>10. Apps and tools you use</h2>
+  <ul>
+    <li><strong>Webhook links are like passwords.</strong> If a tool posts to a link (like a Discord webhook),
+      anyone with that link can see or post your data. Keep them private and change them if leaked.</li>
+    <li><strong>Be careful who can see your dashboard.</strong> Tools that store your address + name + time
+      are sensitive. Only give access to people who need it.</li>
+    <li><strong>Connected accounts may get linked.</strong> If you connect Discord to Kick (or anything else),
+      assume the dashboard may see both. Don't assume it's private.</li>
+  </ul>
+</section>
+
+<section id="discord">
+  <h2>11. Discord tips</h2>
+  <ul>
+    <li>Your Discord name and photo may be matched to your other accounts. Don't use the same photo as your
+      job or GitHub.</li>
+    <li>Don't message mods sensitive info "to verify" — those messages may get saved.</li>
+    <li>If you must use Discord for streaming community, use a <strong>separate Discord account on a
+      separate machine</strong> from your personal one — Discord's account linking and metadata may tie
+      accounts together.</li>
+  </ul>
+</section>
+
+<section id="sites">
+  <h2>12. Which sites know what</h2>
+
+  <h3>12.1 Streaming platforms (Kick, Twitch, YouTube)</h3>
+  <p><strong>What moderators can access, per platform</strong> (based on hands-on mod experience —
+    standard moderator views on Kick, Twitch, and YouTube generally do <em>not</em> display account emails
+    or IP addresses, but platform behavior can change; verify current state):</p>
+  <ul>
+    <li><strong>Kick</strong> — moderators see username, badges, and chat history. Account email and IP
+      are generally <em>not</em> visible in the standard moderator view.</li>
+    <li><strong>Twitch</strong> — moderators see username and chat history. Email and IP generally not visible.</li>
+    <li><strong>YouTube</strong> — comment moderation only; no account details generally exposed.</li>
+    <li><strong>Third-party dashboards</strong> — these <em>may</em> log IP + username + timestamps from
+      the platform's event stream. That's a potential exposure, not the platform's mod tools.</li>
+  </ul>
+  <p><strong>The risk:</strong> your chat may be searched and stored by dashboards; dashboard tools may save
+    your address + name + time. The platform itself generally doesn't hand your email or IP to mods.</p>
+  <p><strong>What to do:</strong> use a dedicated email, limit who sees your dashboard, use a VPN if your
+  location matters, and assume chat is saved.</p>
+
+  <h3>12.2 Social media (Instagram, X, TikTok)</h3>
+  <p><strong>They know:</strong> the phone/email you signed up with, your location history, your messages,
+  and who you follow.</p>
+  <p><strong>The risk:</strong> your account may be restricted without warning; your message history may be read
+  by moderators; your friends list may reveal who you know.</p>
+  <p><strong>What to do:</strong> use separate accounts with their own phone/email, don't connect them to your
+  personal accounts, turn off location tags, and assume your messages are saved.</p>
+
+  <h3>12.3 Messaging (Telegram, Discord, Signal, WhatsApp)</h3>
+  <p><strong>Which to use for what:</strong></p>
+  <ul>
+    <li><strong>Telegram and Discord</strong> — good for streamer group chat; account-based, not tied to your
+      phone number for visibility.</li>
+    <li><strong>Signal and WhatsApp</strong> — based on your <strong>phone number</strong>; whoever has your
+      number may see your account. Use a dedicated streaming number if you use these.</li>
+    <li><strong>Discord:</strong> if you must use it, run a separate account on a separate machine from your
+      personal Discord.</li>
+  </ul>
+  <p><strong>They know:</strong> your phone number, your location (especially during calls), and who you message
+  and when (even if the messages themselves may be encrypted).</p>
+  <p><strong>What to do:</strong> use a dedicated number, prefer Signal for private chats, use separate Discord
+  servers for streaming community, and avoid peer-to-peer voice apps with people you don't know (they may
+  reveal your IP directly).</p>
+
+  <h3>12.4 Ad and promo sites</h3>
+  <p><strong>They know:</strong> your signup email, your location (logged every time you post an ad), your payment
+  method, and your ad history.</p>
+  <p><strong>The risk:</strong> posting from home may reveal your location; your payment method may connect
+  to your money; your ad history may show your patterns.</p>
+  <p><strong>What to do:</strong> use a dedicated email, never post from your home connection (use a VPN or hotspot),
+  use a separate payment method, and spread your ads across accounts.</p>
+
+  <h3>12.5 Payment (Stripe, PayPal, Cash App, crypto)</h3>
+  <p><strong>They know:</strong> your real name, bank details, your payment history, and your location.</p>
+  <p><strong>The risk:</strong> your real name may show up in some payment flows; your history may reveal how much
+  you earn; disputes may freeze your account.</p>
+  <p><strong>What to do:</strong> use a dedicated business account if required, avoid payment methods that show
+  your real name, use fresh crypto addresses (never reuse), and keep records safe.</p>
+
+  <h3>12.6 Donation merchants that accept 18+ content</h3>
+  <p>Most mainstream payment processors ban adult content transactions — including Stripe (used by
+  StreamElements/Streamlabs tips and KickBot tipping), PayPal, Cash App, and Venmo. Their terms prohibit
+  pornographic or sexually explicit content. If your content is 18+, these will not work for donations;
+  use the processors below instead:</p>
+  <table>
+    <tr><th>Merchant</th><th>Accepts 18+?</th><th>Integration</th><th>Notes</th></tr>
+    <tr><td><strong>CCBill</strong> (<a href="https://ccbill.com">ccbill.com</a>)</td><td>Yes</td><td>Subscription/recurring payments</td><td>Adult-industry focused; used by many adult sites</td></tr>
+    <tr><td><strong>Segpay</strong> (<a href="https://segpay.com">segpay.com</a>)</td><td>Yes</td><td>Payment processing</td><td>Adult/dating/high-risk processor; supports multiple payment methods</td></tr>
+    <tr><td><strong>Verotel</strong> (<a href="https://verotel.com">verotel.com</a>)</td><td>Yes</td><td>Payment processing</td><td>European-focused high-risk IPSP; serves adult/cam businesses</td></tr>
+    <tr><td><strong>Crypto (Bitcoin, Monero, etc.)</strong></td><td>Yes (no KYC required)</td><td>Direct wallet payments</td><td>Most private; no merchant needed; use fresh addresses</td></tr>
+  </table>
+  <div class="callout warn"><strong>Stripe-based tips don't work for 18+ content.</strong> StreamElements,
+  Streamlabs, and KickBot tip alerts all route through Stripe (or your own linked Stripe account) — and
+  Stripe's terms prohibit adult content. StreamElements' and Streamlabs' own terms also prohibit
+  pornographic content. Kick has added stablecoin payments for gifted subscriptions, but that is for
+  gifting subs, not creator tips.</div>
+  <p><strong>Recommendation:</strong> for maximum privacy, use crypto (no merchant, no KYC). For
+  card payments that accept 18+ content, use CCBill, Segpay, or Verotel.</p>
+</section>
+
+<section id="quick">
+  <h2>13. Quick checklist</h2>
+  <table>
+    <tr><th>Do this</th><th>Why</th></tr>
+    <tr><td>Use one stream name everywhere</td><td>Never reveals your real name to viewers</td></tr>
+    <tr><td>Separate streaming email + phone</td><td>Keeps streaming away from your real identity</td></tr>
+    <tr><td>Separate device or browser</td><td>Helps prevent accounts from connecting</td></tr>
+    <tr><td>VPN or hotspot</td><td>Hides your home location</td></tr>
+    <tr><td>Remove location from photos</td><td>Photos can reveal where you are</td></tr>
+    <tr><td>Assume all chat is saved</td><td>Don't send what you can't take back</td></tr>
+    <tr><td>Separate payment method</td><td>Protects your money identity</td></tr>
+    <tr><td>Check sponsors before promoting</td><td>Reduces unsafe-sponsor risk</td></tr>
+    <tr><td>Tell someone your streaming plans</td><td>Someone knows where you are</td></tr>
+    <tr><td>Two-step login with an app</td><td>Harder to break into than text-message login</td></tr>
+    <tr><td>Change leaked webhook links</td><td>They work like passwords</td></tr>
+    <tr><td>Search your own name often</td><td>Catch problems early</td></tr>
+  </table>
+</section>
+
+<!-- ============ PART 2: SETTINGS GUIDE ============ -->
+
+<section id="settings">
+  <h2>14. Where to click — step by step</h2>
+  <p>Exact paths for the privacy settings mentioned above. If a menu doesn't match, search the app's
+  settings for the keyword.</p>
+
+  <h3>Phone — location and photo details</h3>
+  <p><strong>iPhone</strong></p>
+  <ul>
+    <li>Turn off location for Camera: Settings → Privacy &amp; Security → Location Services → Camera → Never</li>
+    <li>Turn off location for streaming apps: Settings → Privacy &amp; Security → Location Services → (app) → Never</li>
+    <li>Remove location from a photo: Photos → open photo → Edit → tap the "i" → clear the location</li>
+    <li>Stop saving your locations: Settings → Privacy &amp; Security → Location Services → System Services → Significant Locations → off</li>
+    <li>Hide your address on Wi-Fi: Settings → Wi-Fi → (i) next to network → Private Wi-Fi Address → on</li>
+    <li>Stop app tracking: Settings → Privacy &amp; Security → Tracking → Allow Apps to Request to Track → off</li>
+    <li>Stop personalized ads: Settings → Privacy &amp; Security → Apple Advertising → Personalized Ads → off</li>
+  </ul>
+  <p><strong>Android</strong></p>
+  <ul>
+    <li>App location: Settings → Privacy → Permission manager → Location → Deny, or "only while using"</li>
+    <li>Turn off location: Settings → Location → toggle off</li>
+    <li>Remove photo location: open in Photos → Details → clear (or use an app to strip it before sharing)</li>
+    <li>Reset your ad ID: Settings → Google → Ads → Reset advertising ID</li>
+    <li>Google Photos location: app → Settings → Location sharing → off</li>
+  </ul>
+  <p><strong>Photos (any phone)</strong></p>
+  <ul>
+    <li>Use an app that removes hidden info before sharing: Metapho (iPhone), Image Footage or Meta Stripper (Android)</li>
+    <li>On a computer: <code>exiftool -all= photo.jpg</code> removes all hidden info</li>
+  </ul>
+
+  <h3>Browser — a separate streaming space</h3>
+  <ul>
+    <li><strong>Chrome:</strong> click the profile icon (top right) → Add → pick a name and color. Do all streaming in this space.</li>
+    <li><strong>Firefox:</strong> type <code>about:profiles</code> in the address bar → Create New Profile → use it in a new window.</li>
+    <li><strong>Safari:</strong> turn on "Prevent cross-site tracking" and "Hide IP address" in settings. Safari can't separate profiles — use a different browser for streaming.</li>
+    <li><strong>Always:</strong> never log into personal accounts in the streaming browser. Clear cookies when closing if you share a device.</li>
+  </ul>
+
+  <h3>VPN / internet</h3>
+  <ul>
+    <li>Use a paid VPN (free VPNs may log and sell your data). Connect before starting a stream.</li>
+    <li>Check it works: visit an <a href="https://ipleak.net">"what is my IP"</a> site while connected — it should NOT show your home provider.</li>
+    <li>Alternative: a data-only SIM or hotspot device gives you a location not tied to you.</li>
+    <li>Streaming from home: connect the streaming device to a guest network, then run the VPN.</li>
+  </ul>
+
+  <h3>Two-step login (the strongest protection)</h3>
+  <p>On most accounts: Settings → Security → Two-step / Two-factor → choose the <strong>app</strong> option, not text message.</p>
+  <ul>
+    <li><strong>Instagram:</strong> <a href="https://www.instagram.com">instagram.com</a> → Profile → Menu → Settings → Accounts Center → Password and security → Two-factor authentication</li>
+    <li><strong>X:</strong> <a href="https://x.com">x.com</a> → Settings → Security → "2FA" → Set up</li>
+    <li><strong>Telegram:</strong> <a href="https://telegram.org">telegram.org</a> → Settings → Privacy and Security → Two-Step Verification</li>
+    <li><strong>Discord:</strong> <a href="https://discord.com">discord.com</a> → User Settings → My Account → Enable Two-Factor Authentication</li>
+    <li><strong>Signal:</strong> <a href="https://signal.org">signal.org</a> → Settings → Privacy → "Require registration lock"</li>
+    <li><strong>WhatsApp:</strong> <a href="https://whatsapp.com">whatsapp.com</a> → Settings → Account → Two-step verification</li>
+    <li><strong>Email:</strong> <a href="https://proton.me">Proton</a>, <a href="https://tuta.com">Tuta</a>, <a href="https://gmail.com">Gmail</a> → Security page → two-step login</li>
+    <li><strong>Kick:</strong> dashboard.kick.com → Community → Settings → Security → enable 2FA</li>
+    <li><strong>Twitch:</strong> Settings → Security and Privacy → two-step login</li>
+    <li><strong>YouTube:</strong> 2FA is set in your <a href="https://myaccount.google.com/security">Google Account</a> (Security → 2-Step Verification), not YouTube Studio</li>
+  </ul>
+  <div class="callout warn"><strong>Rule:</strong> use the app, never text message. Text login can be stolen by sim-swapping. Write down your recovery codes on paper.</div>
+
+  <h3>Social media privacy</h3>
+  <ul>
+    <li><strong>Instagram</strong> (<a href="https://www.instagram.com">instagram.com</a>) — make account private (Settings → Account privacy); hide activity status (Messages → Activity status); control who messages you (Settings → Privacy → Messages)</li>
+    <li><strong>X</strong> (<a href="https://x.com">x.com</a>) — protect your posts; turn off discoverability; filter messages</li>
+    <li><strong>TikTok</strong> (<a href="https://www.tiktok.com">tiktok.com</a>) — private account; don't add location when posting; limit who can message you</li>
+    <li><strong>Telegram</strong> (<a href="https://telegram.org">telegram.org</a>) — hide your phone number (Settings → Privacy and Security → Phone Number → "Nobody"); hide "last seen"; use secret chats for sensitive talk</li>
+    <li><strong>Discord</strong> (<a href="https://discord.com">discord.com</a>) — servers are private by default; don't invite anyone you don't trust, and use a separate server per community group</li>
+    <li><strong>Signal</strong> (<a href="https://signal.org">signal.org</a>) — turn on registration lock and screen lock</li>
+    <li><strong>WhatsApp</strong> (<a href="https://whatsapp.com">whatsapp.com</a>) — set last seen, photo, and status to "My Contacts"; limit group invites</li>
+  </ul>
+
+  <h3>Payment settings</h3>
+  <ul>
+    <li><strong>PayPal:</strong> (<a href="https://www.paypal.com">paypal.com</a>) use a business account with a trade name; check data-sharing settings <span class="verify">check this</span></li>
+    <li><strong>Cash App / Venmo:</strong> (<a href="https://cash.app">cash.app</a> / <a href="https://venmo.com">venmo.com</a>) you can change your display name, but your real name is still attached — these are weak for privacy. Prefer business PayPal or the site's own payment system.</li>
+    <li><strong>Crypto:</strong> use a fresh address every time, never reuse; turn on two-step login and withdrawal whitelists on exchanges.</li>
+    <li><strong>Bank:</strong> use a separate account just for streaming income; never mix with personal.</li>
+  </ul>
+
+  <h3>Streaming sites</h3>
+  <ul>
+    <li><strong>Kick</strong> (<a href="https://kick.com">kick.com</a>) — two-step login at dashboard.kick.com → Community → Settings → Security; moderators generally can't see your IP or email, but use a VPN if you want to hide your location from dashboard tools; change to a streaming email; review connected apps</li>
+    <li><strong>Twitch</strong> (<a href="https://www.twitch.tv">twitch.tv</a>) — two-step login under Security and Privacy</li>
+    <li><strong>General</strong> — ask any dashboard tool what it stores and for how long; limit who can see it</li>
+  </ul>
+
+  <h3>Removing your info from people-search sites &amp; protecting your credit</h3>
+  <p><strong>Removal services (they do the paperwork for you)</strong></p>
+  <ul>
+    <li><strong>Aura</strong> (<a href="https://aura.com">aura.com</a>) — removes your info from data-broker sites, plus watches for identity theft</li>
+    <li><strong>DeleteMe</strong> (<a href="https://joindelete.me">joindelete.me</a>) — submits and tracks removal requests for you</li>
+    <li><strong>Incogni</strong> (<a href="https://incogni.com">incogni.com</a>) — covers 100+ sites and re-removes when they re-add you</li>
+    <li><strong>Do it yourself too</strong> (services miss some): <a href="https://www.whitepages.com">Whitepages</a>, <a href="https://www.spokeo.com">Spokeo</a>, <a href="https://www.beenverified.com">BeenVerified</a>, FastPeopleSearch, TruthNinja — each has a removal form in the footer or "Do Not Sell" page</li>
+  </ul>
+  <div class="callout"><strong>Why:</strong> these sites collect your name, address, phone, and relatives — exactly what connects your streaming name to your real life. Removing them shrinks what people can find.</div>
+  <div class="callout warn"><strong>Caveats:</strong> sites re-add your info over time, so re-check every 3–6 months; no service covers everything; use a streaming email for these services, not your personal inbox.</div>
+  <p><strong>Credit bureaus (Equifax, Experian, TransUnion)</strong></p>
+  <ul>
+    <li><strong>Freeze your credit:</strong> go to each bureau's site — <a href="https://www.equifax.com/personal/credit-report-services/credit-freeze/">Equifax</a>, <a href="https://www.experian.com/freeze/center.html">Experian</a>, <a href="https://www.transunion.com/credit-freeze">TransUnion</a> — and choose "freeze". This blocks new credit and may hide your info from most searchers. It's your legal right.</li>
+    <li><strong>Free credit reports:</strong> <a href="https://www.annualcreditreport.com">annualcreditreport.com</a> is the only official place — check for accounts you don't recognize.</li>
+    <li><strong>Dispute errors:</strong> if a wrong name or address is linked to you, dispute it through the bureau's portal.</li>
+  </ul>
+  <p><strong>CFPB and FTC (government protection)</strong></p>
+  <ul>
+    <li><strong>CFPB</strong> (<a href="https://www.consumerfinance.gov">consumerfinance.gov</a>) — file a complaint if a bureau or lender mishandles your data; complaints may be taken seriously.</li>
+    <li><strong>FTC</strong> (<a href="https://identitytheft.gov">identitytheft.gov</a>) — file an identity-theft report; it gives you a recovery plan and a report you can show police.</li>
+  </ul>
+
+  <h3>Anti-theft settings and software</h3>
+  <p><strong>Device tracking and recovery</strong> (find/lock/wipe lost or stolen devices):</p>
+  <ul>
+    <li><strong>Prey Project</strong> (<a href="https://preyproject.com">preyproject.com</a>) — cross-platform anti-theft; works on Windows, macOS, Ubuntu Linux, Android, iOS; can locate, lock, and alert on theft (remote wipe is not supported on iOS); good for multiple devices</li>
+    <li><strong>Find My iPhone</strong> (iOS/macOS) — built-in; enable in Settings → [your name] → Find My → Find My iPhone; can locate, play sound, lock, or erase remotely</li>
+    <li><strong>Find My Device</strong> (Android) — built-in by Google; enable in Settings → Security → Find My Device; can locate, lock, or erase remotely</li>
+    <li><strong>Find My Hub</strong> (macOS) — built-in; enable in System Settings → Privacy &amp; Security → Find My Mac</li>
+    <li><strong>Windows Device Encryption + Microsoft Account</strong> — enable BitLocker and link to Microsoft account for remote lock via <a href="https://account.microsoft.com/devices">account.microsoft.com/devices</a></li>
+  </ul>
+  <p><strong>Phone-specific anti-theft settings</strong>:</p>
+  <ul>
+    <li><strong>iPhone/iPad:</strong> Settings → Face ID &amp; Passcode (or Touch ID &amp; Passcode) → enable; Settings → [your name] → Find My → enable all toggles; enable Stolen Device Protection (iOS 17.3+) for extra security when away from home</li>
+    <li><strong>Android:</strong> Settings → Security → Screen lock → enable biometric/PIN; Settings → Security → Find My Device → enable; Settings → Security → Anti-theft (varies by manufacturer) → enable reactivation lock and anti-theft features</li>
+    <li><strong>General:</strong> enable remote wipe capability; set up emergency contacts; disable USB debugging when not needed; enable SIM PIN to prevent SIM swapping</li>
+  </ul>
+
+  <h3>If something goes wrong</h3>
+  <ul>
+    <li><strong>If info leaks:</strong> change passwords (streaming email first), change webhook links, change phone/email if needed, and re-check what's public.</li>
+    <li><strong>If someone impersonates you:</strong> report it to the platform with proof; tell your viewers through a trusted channel.</li>
+    <li><strong>If you get doxxed:</strong> contact platform support, request removals, and update all your credentials.</li>
+  </ul>
+</section>
+
+<section id="limits">
+  <h2>15. What this can't do</h2>
+  <div class="callout danger"><strong>Honest limits:</strong> this is not legal advice (laws vary — check with local support organizations); it can't cover every platform rule; the platform itself still knows who you are — this guide protects you from outsiders and impersonators, not from the platform; and details may have changed since this was last verified, so re-check platform-specific paths periodically.</div>
+  <p><strong>Check these before trusting platform-specific advice:</strong></p>
+  <ul class="checklist">
+    <li>Confirm Kick moderators generally cannot see account email or IP (based on mod experience — verify current platform behavior)</li>
+    <li>Whether Kick's public chat API exposes emails or IPs to third-party dashboard tools</li>
+    <li>Discord's current webhook rules and how to change them</li>
+    <li>What your dashboard stores and for how long</li>
+    <li>Who on your team can see the dashboard</li>
+    <li>Platform rules on streaming content and real names</li>
+    <li>Whether your payment method shows your real name</li>
+    <li>Two-step login method on all accounts (app vs text)</li>
+  </ul>
+</section>
+
+<section id="resources">
+  <h2>16. Resources</h2>
+
+  <h3>Finding an available handle across platforms</h3>
+  <ul>
+    <li><strong>Instantusername</strong> (<a href="https://instantusername.com">instantusername.com</a>) — quick availability lookup across major sites. (The main online checker; others like Namechkr, Namechangeling, and KnowEm are no longer online.)</li>
+    <li><strong>Manual check:</strong> search each platform directly (Kick, Twitch, YouTube, Discord, Instagram, X, TikTok) — availability checkers can be out of date.</li>
+  </ul>
+  <p><strong>Tip:</strong> pick a handle you can spell easily, that isn't already a known brand or trademark,
+  and that works as an email address and domain too.</p>
+
+  <h3>Recommended VPN services</h3>
+  <ul>
+    <li><strong>Mullvad</strong> (<a href="https://mullvad.net">mullvad.net</a>) — privacy-focused, no logs, supports <strong>app
+      exemption</strong> (split tunneling) on desktop: excluded apps bypass the VPN entirely, everything
+      else is tunneled. Note: Mullvad does <em>not</em> support inverse split tunneling (routing only one
+      app through the VPN while the rest stay direct), and split tunneling is not available on iOS.</li>
+    <li><strong>Proton VPN</strong> (<a href="https://protonvpn.com">protonvpn.com</a>) — privacy-focused, no logs, free tier available; may be good for general use.</li>
+    <li><strong>Air VPN</strong> (<a href="https://airvpn.com">airvpn.com</a>) — free, unlimited, privacy-friendly; may be good as a backup option.</li>
+  </ul>
+  <p><strong>Why app exemption matters:</strong> you can exempt apps you don't want through the VPN (e.g. a
+  game or local app) while everything else stays tunneled. If you specifically need only OBS/Discord
+  through the VPN while everything else stays direct, Mullvad can't do that (no inverse split tunneling)
+  — use a VPN that supports it, or a router/VM-level setup.</p>
+
+  <h3>Streaming software</h3>
+  <ul>
+    <li><strong>OBS Studio</strong> (<a href="https://obsproject.com">obsproject.com</a>) — free, open-source, the industry standard.</li>
+    <li><strong>Meld Studio</strong> (<a href="https://meld.co">meld.co</a>) — free, modern streaming software built for creators; simpler setup than OBS for many users.</li>
+    <li><strong>Streamlabs Desktop</strong> (<a href="https://streamlabs.com">streamlabs.com</a>) — OBS-based with built-in alerts, overlays, and analytics (heavier on resources).</li>
+    <li><strong>Prism Live Studio</strong> (<a href="https://prism.live">prism.live</a>) — paid, all-in-one streaming suite with built-in overlays and automation.</li>
+    <li><strong>StreamElements</strong> (<a href="https://streamelements.com">streamelements.com</a>) — alerts, overlays, bots, and streaming tools.</li>
+    <li><strong>vMix</strong> (<a href="https://vmix.com">vmix.com</a>) — paid, professional-grade live production software (Windows).</li>
+    <li><strong>StreamYard</strong> (<a href="https://streamyard.com">streamyard.com</a>) — browser-based live streaming with guest support.</li>
+    <li><strong>Restream Studio</strong> (<a href="https://restream.io">restream.io</a>) — browser-based multi-platform streaming.</li>
+  </ul>
+
+  <h3>Official platform apps</h3>
+  <ul>
+    <li><strong>Kick</strong> — <a href="https://kick.com">kick.com</a> (creator dashboard: <a href="https://dashboard.kick.com">dashboard.kick.com</a>; no standalone desktop app — stream via OBS/Meld or the dashboard). Mobile app: <a href="https://apps.apple.com/us/app/kick-live-streaming/id6446202561">iOS</a> / <a href="https://play.google.com/store/apps/dev?id=8891669964709907049&hl=en_US">Android</a></li>
+    <li><strong>Twitch</strong> — <a href="https://www.twitch.tv/creatorcamp">twitch.tv/creatorcamp</a> (creator education); Twitch Studio desktop app (<a href="https://www.twitch.tv/download">twitch.tv/download</a>). Mobile app: <a href="https://apps.apple.com/us/app/twitch/id650557928">iOS</a> / <a href="https://play.google.com/store/apps/details?id=tv.twitch.android.app">Android</a></li>
+    <li><strong>YouTube</strong> — <a href="https://studio.youtube.com">studio.youtube.com</a> (YouTube Studio); OBS/Meld for desktop streaming. Mobile app: <a href="https://apps.apple.com/us/app/youtube-watch-listen-play/id544007664">iOS</a> / <a href="https://play.google.com/store/apps/details?id=com.google.android.youtube">Android</a></li>
+    <li><strong>Discord</strong> — <a href="https://discord.com">discord.com</a> (desktop app: <a href="https://discord.com/download">discord.com/download</a>; official API docs: <a href="https://discord.com/developers/docs">discord.com/developers/docs</a>). Mobile app: <a href="https://apps.apple.com/us/app/discord-talk-chat-gaming/id985746746">iOS</a> / <a href="https://play.google.com/store/apps/details?id=com.discord">Android</a></li>
+    <li><strong>Telegram</strong> — <a href="https://telegram.org">telegram.org</a> (desktop apps; official API: <a href="https://core.telegram.org">core.telegram.org</a>). Mobile app: <a href="https://apps.apple.com/us/app/telegram-messenger/id686449807">iOS</a> / <a href="https://play.google.com/store/apps/details?id=org.telegram.messenger">Android</a></li>
+  </ul>
+
+  <h3>Official guides and documentation</h3>
+  <ul>
+    <li><strong>OBS docs</strong> (<a href="https://obsproject.com/docs">obsproject.com/docs</a>) — official OBS Studio documentation and user guide.</li>
+    <li><strong>Kick Creator Dashboard</strong> (<a href="https://dashboard.kick.com">dashboard.kick.com</a>) — Kick's official creator resources.</li>
+    <li><strong>Twitch Creator Camp</strong> (<a href="https://www.twitch.tv/creatorcamp">twitch.tv/creatorcamp</a>) — Twitch's official creator education.</li>
+    <li><strong>YouTube Creator Academy</strong> (<a href="https://creatoracademy.youtube.com">creatoracademy.youtube.com</a>) — YouTube's official creator guides.</li>
+    <li><strong>Discord Developer Docs</strong> (<a href="https://discord.com/developers/docs">discord.com/developers/docs</a>) — official Discord API and webhook docs.</li>
+    <li><strong>Mullvad docs</strong> (<a href="https://mullvad.net/help">mullvad.net/help</a>) — official Mullvad setup and app-exemption guides.</li>
+  </ul>
+
+  <h3>Plugins and tools</h3>
+  <ul>
+    <li><strong>OBS plugins:</strong> StreamFX, Move Transition, Advanced Scene Switcher, Input Overlay, Vertical Canvas
+      (available via the <a href="https://obsproject.com/forum">obsproject.com forum</a> and the "Plugins" folder).</li>
+    <li><strong>Stream alerts:</strong> <a href="https://streamelements.com">StreamElements</a>, <a href="https://streamlabs.com">Streamlabs</a> alerts, or Kick/Twitch native alert tools.</li>
+    <li><strong>Overlays:</strong> NiceVND, Own3d, or build your own in OBS with browser sources.</li>
+    <li><strong>Chat bots:</strong> <a href="https://kickbot.com">KickBot</a>, <a href="https://streamelements.com">StreamElements</a> bot, Nightbot (Twitch/YouTube only), or Kick's built-in mod tools.</li>
+    <li><strong>Analytics:</strong> Twitch Tracker, Kick's native analytics, or your own dashboard (see section 10).</li>
+  </ul>
+
+  <h3>Tutorials and learning</h3>
+  <ul>
+    <li><strong>OBS official tutorials:</strong> <a href="https://obsproject.com">obsproject.com</a> — setup guides, scene guides, and troubleshooting.</li>
+    <li><strong>YouTube creator tutorials:</strong> search "OBS setup guide" or "Meld Studio tutorial" for current walkthroughs.</li>
+    <li><strong>Discord server setup:</strong> Discord's official guide (<a href="https://discord.com/guides">discord.com/guides</a>) for community configuration.</li>
+    <li><strong>Community help:</strong> <a href="https://obsproject.com/forum">OBS forums</a>, Discord's official server, and each platform's creator community.</li>
+  </ul>
+
+  <h3>Our dashboard</h3>
+  <ul>
+    <li><strong>Kick Dashboard</strong> (<a href="https://kd.zachisfine.xyz">kd.zachisfine.xyz</a>) — moderation dashboard for Kick streams.
+      Ingests chat, tracks users, timeouts, bans, deletes, raids, and mod actions.
+      Supports webhook fan-out to Discord, pest scoring, alt detection, and team-based access control.
+      See section 1 for how dashboards handle your data and section 10 for webhook security.</li>
+  </ul>
+</section>
+
+<footer>
+  Streaming Guide · General safety guidance, not legal advice · Verify platform-specific paths against current platform rules
+</footer>
+
+</div>
+</body>
+</html>
