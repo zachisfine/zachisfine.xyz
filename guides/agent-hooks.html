@@ -12,11 +12,11 @@
   <meta property="og:url" content="https://zachisfine.xyz/guides/agent-hooks.html" />
   <meta property="og:image" content="https://zachisfine.xyz/og-image.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">skip to main content</a>
@@ -41,7 +41,7 @@
     </button>
   </nav>
   <main class="page" id="main-content">
-    <a class="back" href="/">&larr; back</a>
+    <a class="back" href="../">&larr; back</a>
 
     <header class="hero">
       <h1 class="name">agent hooks</h1>
@@ -131,7 +131,7 @@
       </div>
       <p class="prose"><strong>egress guard</strong> &mdash; the exfil-side guard. it checks every Bash and WebFetch command against an allowlist of hosts you actually use (github.com, package registries, your own machines). it denies:</p>
       <ul class="feature-list">
-        <li><code>git remote add</code> / <code>set-url</code> / <code>config remote.*.url</code> to a non-allowlisted host &mdash; the exact injection vector from the <a href="/guides/ai-agent-git.html">git exfil campaign</a></li>
+        <li><code>git remote add</code> / <code>set-url</code> / <code>config remote.*.url</code> to a non-allowlisted host &mdash; the exact injection vector from the <a href="../guides/ai-agent-git.html">git exfil campaign</a></li>
         <li><code>git push</code> to a remote or URL whose host isn&rsquo;t allowlisted &mdash; including resolving named remotes to their real push URLs</li>
         <li>downloads piped into a shell (<code>curl | bash</code>, <code>wget | python</code>) &mdash; checked on the quote-stripped command so string literals don&rsquo;t false-positive</li>
         <li>writes whose destination is the agent&rsquo;s own config/hooks tree &mdash; the guard protects itself</li>
@@ -206,17 +206,17 @@
         <li><strong>unknown &rarr; ask, never allow.</strong> the default for anything unclassified should be friction, not permission. an allowlist of known-safe commands is the only path to silent allow</li>
         <li><strong>defense in depth.</strong> the permission layer, the guard hooks, the network egress filter, and the agent&rsquo;s own instructions are four independent layers. a prompt injection can beat any one of them; beating all four is the actual goal</li>
       </ul>
-      <p class="prose">one honest limit: hooks enforce <em>policy</em>, not <em>truth</em>. a guard can deny a command that matches a pattern, but it can&rsquo;t know whether the user actually wanted that command. the stack raises the bar from &ldquo;trivial&rdquo; to &ldquo;requires effort&rdquo; &mdash; which is the realistic goal for any defense against a determined attacker. combine it with the network-layer egress filtering from the <a href="/guides/router-security.html">router security guide</a> and you have enforcement at two layers the agent can&rsquo;t reach.</p>
+      <p class="prose">one honest limit: hooks enforce <em>policy</em>, not <em>truth</em>. a guard can deny a command that matches a pattern, but it can&rsquo;t know whether the user actually wanted that command. the stack raises the bar from &ldquo;trivial&rdquo; to &ldquo;requires effort&rdquo; &mdash; which is the realistic goal for any defense against a determined attacker. combine it with the network-layer egress filtering from the <a href="../guides/router-security.html">router security guide</a> and you have enforcement at two layers the agent can&rsquo;t reach.</p>
     </section>
 
     <section class="block" id="related">
       <h2 class="label"><span class="mark"></span>related</h2>
       <div class="related">
-        <a href="/guides/ai-agent-git.html">
+        <a href="../guides/ai-agent-git.html">
           <p class="related__title">ai agents &amp; git</p>
           <p class="related__desc">the prompt-injection exfil campaign and the git-specific hardening &mdash; the attack this stack defends against</p>
         </a>
-        <a href="/guides/router-security.html">
+        <a href="../guides/router-security.html">
           <p class="related__title">router security</p>
           <p class="related__desc">network-layer egress allowlists &mdash; the enforcement layer an agent can&rsquo;t reach</p>
         </a>
@@ -224,9 +224,9 @@
     </section>
 
     <footer class="foot muted">
-      <p>&copy; 2026 zachisfine &middot; <a href="/">home</a> &middot; <a href="/guides/ai-agent-git.html">ai agents &amp; git</a> &middot; <a href="/guides/router-security.html">router security</a></p>
+      <p>&copy; 2026 zachisfine &middot; <a href="../">home</a> &middot; <a href="../guides/ai-agent-git.html">ai agents &amp; git</a> &middot; <a href="../guides/router-security.html">router security</a></p>
     </footer>
   </main>
-  <script src="/site.js" defer></script>
+  <script src="../site.js" defer></script>
 </body>
 </html>

@@ -12,11 +12,11 @@
   <meta property="og:url" content="https://zachisfine.xyz/templates.html" />
   <meta property="og:image" content="https://zachisfine.xyz/og-image.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">skip to main content</a>
@@ -41,7 +41,7 @@
     </button>
   </nav>
   <main class="page" id="main-content">
-    <a class="back" href="/">&larr; back</a>
+    <a class="back" href="./">&larr; back</a>
 
     <header class="hero">
       <h1 class="name">discord server templates</h1>
@@ -69,7 +69,7 @@
       <div class="carousel" role="region" aria-label="template preview">
         <div class="carousel__stage">
           <button class="carousel__btn" id="prev" aria-label="previous template">&larr;</button>
-          <img loading="eager" class="carousel__img" id="img" src="/img/templates/01-live-streamer-cool.webp" alt="template 01 preview" />
+          <img loading="eager" class="carousel__img" id="img" src="img/templates/01-live-streamer-cool.webp" alt="template 01 preview" />
           <button class="carousel__btn" id="next" aria-label="next template">&rarr;</button>
         </div>
         <div class="carousel__meta">
@@ -95,13 +95,13 @@
       </ol>
       <div class="pitch-cta">
         <h3>want a template deployed?</h3>
-        <p>message me on discord (<strong>zachisfine</strong>) or find me at the links on the <a href="/">home page</a>. tell me your community, roughly how many members, and whether you want streaming, gaming, kick-vertical, or lifestyle vibes. i&rsquo;ll pick the two or three closest templates and we&rsquo;ll customize from there.</p>
-        <p>see the full service list under <a href="/#services">services</a> for what else is included &mdash; automation, bot integrations, spam control, and long-term admin.</p>
+        <p>message me on discord (<strong>zachisfine</strong>) or find me at the links on the <a href="./">home page</a>. tell me your community, roughly how many members, and whether you want streaming, gaming, kick-vertical, or lifestyle vibes. i&rsquo;ll pick the two or three closest templates and we&rsquo;ll customize from there.</p>
+        <p>see the full service list under <a href="./#services">services</a> for what else is included &mdash; automation, bot integrations, spam control, and long-term admin.</p>
       </div>
     </section>
 
     <footer class="foot muted">
-      <p>&copy; 2026 zachisfine &middot; <a href="/">home</a> &middot; <a href="/#services">services</a></p>
+      <p>&copy; 2026 zachisfine &middot; <a href="./">home</a> &middot; <a href="./#services">services</a></p>
     </footer>
   </main>
 
@@ -189,7 +189,7 @@
       if (preloadCache.has(idx)) return;
       const t = templates[idx];
       const im = new Image();
-      im.src = `/img/templates/${t.n}-${t.slug}.webp`;
+      im.src = `img/templates/${t.n}-${t.slug}.webp`;
       preloadCache.set(idx, im);
     }
 
@@ -197,7 +197,7 @@
     function show(i) {
       current = (i + templates.length) % templates.length;
       const t = templates[current];
-      img.src = `/img/templates/${t.n}-${t.slug}.webp`;
+      img.src = `img/templates/${t.n}-${t.slug}.webp`;
       img.alt = `template ${t.n} preview`;
       counter.textContent = `#${t.n} · ${current + 1} / ${templates.length}`;
       nameEl.textContent = t.name;
@@ -239,7 +239,7 @@
       const idx = (i + templates.length) % templates.length;
       current = idx;
       const t = templates[idx];
-      lbImg.src = `/img/templates/${t.n}-${t.slug}.webp`;
+      lbImg.src = `img/templates/${t.n}-${t.slug}.webp`;
       lbImg.alt = `template ${t.n} preview`;
       lbTitle.innerHTML = `<span class="num">#${t.n}</span>${t.name}`;
       resetZoom();
@@ -341,6 +341,6 @@
       }
     });
   </script>
-  <script src="/site.js" defer></script>
+  <script src="site.js" defer></script>
 </body>
 </html>

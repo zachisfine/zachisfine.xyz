@@ -12,11 +12,11 @@
   <meta property="og:url" content="https://zachisfine.xyz/guides/router-security.html" />
   <meta property="og:image" content="https://zachisfine.xyz/og-image.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">skip to main content</a>
@@ -41,7 +41,7 @@
     </button>
   </nav>
   <main class="page" id="main-content">
-    <a class="back" href="/">&larr; back</a>
+    <a class="back" href="../">&larr; back</a>
 
     <header class="hero">
       <h1 class="name">router security</h1>
@@ -219,7 +219,7 @@
           <tr><td>config regression</td><td>firmware upgrade re-enabling a service</td><td>verification loop, config backups</td></tr>
         </tbody>
       </table>
-      <p class="prose">what the router <em>can&rsquo;t</em> catch matters as much as what it can: endpoint compromise on a trusted-wired device, encrypted traffic that your egress policy allows (a compromised device talking https to attacker infrastructure is indistinguishable from legitimate https), and physical access. the router narrows the blast radius; it doesn&rsquo;t remove it. that&rsquo;s why this guide&rsquo;s companion pieces &mdash; <a href="/guides/network-privacy.html">network privacy</a> and <a href="/guides/agent-hooks.html">agent hooks</a> &mdash; exist on the endpoint side.</p>
+      <p class="prose">what the router <em>can&rsquo;t</em> catch matters as much as what it can: endpoint compromise on a trusted-wired device, encrypted traffic that your egress policy allows (a compromised device talking https to attacker infrastructure is indistinguishable from legitimate https), and physical access. the router narrows the blast radius; it doesn&rsquo;t remove it. that&rsquo;s why this guide&rsquo;s companion pieces &mdash; <a href="../guides/network-privacy.html">network privacy</a> and <a href="../guides/agent-hooks.html">agent hooks</a> &mdash; exist on the endpoint side.</p>
 
       <h3 class="sub"><span class="num">05</span>design principles</h3>
       <ul class="feature-list">
@@ -361,19 +361,19 @@
     <section class="block" id="related">
       <h2 class="label"><span class="mark"></span>related</h2>
       <div class="related">
-        <a href="/guides/network-privacy.html">
+        <a href="../guides/network-privacy.html">
           <p class="related__title">network privacy</p>
           <p class="related__desc">vpns, upnp exposure, firewall defaults, and ztna &mdash; the client-side companion to this guide</p>
         </a>
-        <a href="/guides/keyword-alerting.html">
+        <a href="../guides/keyword-alerting.html">
           <p class="related__title">keyword alerting</p>
           <p class="related__desc">catch mentions of your name, phone, or address on the open web &mdash; the monitoring layer</p>
         </a>
-        <a href="/guides/ai-agent-git.html">
+        <a href="../guides/ai-agent-git.html">
           <p class="related__title">ai agents &amp; git</p>
           <p class="related__desc">hardening git against prompt injection &mdash; the agent-side companion to network egress filtering</p>
         </a>
-        <a href="/guides/agent-hooks.html">
+        <a href="../guides/agent-hooks.html">
           <p class="related__title">agent hooks</p>
           <p class="related__desc">the lifecycle-hook stack that hardens the agent itself &mdash; taint tracking, egress guards, secret scrubbing</p>
         </a>
@@ -381,9 +381,9 @@
     </section>
 
     <footer class="foot muted">
-      <p>&copy; 2026 zachisfine &middot; <a href="/">home</a> &middot; <a href="/guides/network-privacy.html">network privacy</a> &middot; <a href="/guides/keyword-alerting.html">keyword alerting</a></p>
+      <p>&copy; 2026 zachisfine &middot; <a href="../">home</a> &middot; <a href="../guides/network-privacy.html">network privacy</a> &middot; <a href="../guides/keyword-alerting.html">keyword alerting</a></p>
     </footer>
   </main>
-  <script src="/site.js" defer></script>
+  <script src="../site.js" defer></script>
 </body>
 </html>
